@@ -1,0 +1,17 @@
+MELKINO Firebase connection added
+
+1) melkino-firebase.js contains the real web config for project: melkino-app-a4727
+2) firebase-sync-loader.js is injected in all main pages:
+   index.html, admin.html, panel.html, marketer.html, staff.html
+3) Current bridge syncs important localStorage keys to Firestore collection: melkino_kv
+4) Enable these in Firebase Console:
+   - Firestore Database
+   - Authentication > Sign-in method > Anonymous
+5) Deploy rules:
+   firebase deploy --only firestore:rules
+6) Deploy hosting:
+   firebase deploy --only hosting
+
+Important:
+This is the first cloud sync layer. It makes current localStorage data mirrored online.
+For production-grade security, replace anonymous access with real Firebase Auth accounts/custom claims and strict Firestore Security Rules.

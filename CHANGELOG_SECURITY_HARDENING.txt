@@ -1,0 +1,10 @@
+MELKINO SECURITY HARDENING
+
+- Removed acceptance of arbitrary fake agency codes in login flow.
+- Added protected session token with expiry and role/code matching.
+- Added failed-login lockout after repeated wrong attempts.
+- Added strict route guard for admin/panel/marketer/staff pages.
+- Added local security event log for blocked routes and failed login attempts.
+- Added Firebase Hosting security headers: HSTS, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, CSP.
+
+Important: front-end hardening reduces casual bypass. Production-grade security still requires Firebase Auth + Firestore Security Rules.

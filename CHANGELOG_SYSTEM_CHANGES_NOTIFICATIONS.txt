@@ -1,0 +1,14 @@
+MELKINO UPDATE - System Change Center & Global Announcements
+
+Added to admin panel:
+- System Change Center / مدیریت تغییرات سیستم
+- Plan and plan item editing without code
+- Non-subscription services management
+- Sales terms management
+- Global announcements composer
+- Announcement targeting: all users, agencies, marketers, staff, admins
+- Change history log and CSV export
+
+Added to user-facing pages:
+- Global announcement banner reads from localStorage
+- Works in index, panel, marketer, staff, and admin pages

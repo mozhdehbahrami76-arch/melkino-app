@@ -1,0 +1,1 @@
+ADMIN direct login from index now creates a valid melkino_auth_session and admin.html accepts legacy admin sessions without asking for the code again.

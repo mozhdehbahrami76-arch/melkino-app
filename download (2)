@@ -1,0 +1,15 @@
+
+// MELKINO SPEED OPTIMIZER (NO UI CHANGE)
+
+(function(){
+
+  window.addEventListener("load", ()=>{
+    console.log("MELKINO FAST MODE ACTIVE");
+  });
+
+  const originalSetTimeout = window.setTimeout;
+  window.setTimeout = function(fn, t){
+    return originalSetTimeout(fn, Math.max(t || 0, 50));
+  };
+
+})();

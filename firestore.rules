@@ -1,0 +1,59 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // مرحله تست/لانچ اولیه ملکینو:
+    // این کالکشن برای سینک داده‌های فعلی localStorage استفاده می‌شود.
+    // برای نسخه نهایی باید با Firebase Auth واقعی و نقش‌های admin/agency/marketer/staff سخت‌گیرانه‌تر شود.
+    match /melkino_kv/{key} {
+      allow read, write: if signedIn();
+    }
+
+    match /properties/{id} {
+      allow read: if true;
+      allow create, update, delete: if signedIn();
+    }
+
+    match /users/{id} {
+      allow read, create, update: if signedIn();
+      allow delete: if signedIn();
+    }
+
+    match /settings/{id} {
+      allow read, write: if signedIn();
+    }
+
+    match /codes/{id} {
+      allow read, create, update, delete: if signedIn();
+    }
+
+    match /marketers/{id} {
+      allow read, create, update, delete: if signedIn();
+    }
+
+    match /service_requests/{id} {
+      allow read, create, update, delete: if signedIn();
+    }
+
+    match /support_tickets/{id} {
+      allow read, create, update, delete: if signedIn();
+    }
+
+    match /collaboration_requests/{id} {
+      allow read, create, update, delete: if signedIn();
+    }
+
+    match /agency_pages/{id} {
+      allow read: if true;
+      allow create, update, delete: if signedIn();
+    }
+
+    match /subscriptions/{id} {
+      allow read, create, update, delete: if signedIn();
+    }
+  }
+}

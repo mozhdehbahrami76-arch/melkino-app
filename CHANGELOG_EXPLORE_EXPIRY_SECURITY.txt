@@ -1,0 +1,10 @@
+MELKINO PATCH - Explore latest + 30-day property lifecycle + client security
+
+1) Explore order changed to latest registered properties first.
+2) Every property gets a 30-day expiry window from createdAt.
+3) From 5 days before expiry, owner receives a dashboard alert with pin/repost suggestions.
+4) At 30 days, property is auto-marked expired, removed from Explore/collaboration, and kept in My Properties for repost/delete.
+5) Owner can republish a property for another 30 days.
+6) Basic client-side security guard added: wrong role redirects to the correct panel and panel hash no longer auto-creates demo login.
+
+Note: Real production security still requires Firebase Auth/Firestore Security Rules or a backend.

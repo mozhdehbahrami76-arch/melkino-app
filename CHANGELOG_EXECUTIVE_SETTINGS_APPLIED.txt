@@ -1,0 +1,17 @@
+MELKINO - Executive Settings Applied Patch
+
+Added a real admin-side settings center that stores changes into shared localStorage keys used by other panels:
+- Subscription plans: melköino_admin_plans_v2 + melkino_settings.plans
+- Non-subscription services: melkino_non_subscription_services + melkino_settings.extraServices
+- Sales/renewal terms: melkino_sales_terms + melkino_settings.salesTerms
+- Targeted announcements: melkino_global_announcements
+- Runtime controls: melkino_runtime_settings
+- Marketer assignment statuses/colors: melkino_assignment_statuses
+- Change history: melkino_system_change_history
+
+Pages patched to read runtime settings:
+- index.html
+- panel.html
+- marketer.html
+- staff.html
+- admin.html

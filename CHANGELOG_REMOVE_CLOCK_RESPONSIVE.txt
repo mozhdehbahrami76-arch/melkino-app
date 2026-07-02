@@ -1,0 +1,4 @@
+MELKINO deploy patch
+- Removed visible clock/date widgets from admin.html, panel.html, marketer.html, staff.html.
+- Added responsive CSS hardening to index/admin/panel/marketer/staff.
+- Preserved Firebase connection and previous restored features.

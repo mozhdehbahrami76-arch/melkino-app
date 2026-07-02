@@ -1,0 +1,8 @@
+MELKINO PATCH - Marketer Daily Assignments
+
+- Added admin section: برنامه روزانه بازاریاب‌ها
+- Admin can assign date, marketer, region and daily contact/visit list.
+- Each marketer only sees their own list in marketer.html.
+- Marketer can mark each item as: pending, ok, callback, rejected.
+- Statuses are color-coded.
+- Admin can view live, filter by marketer/date/status, print filtered list, and export CSV.

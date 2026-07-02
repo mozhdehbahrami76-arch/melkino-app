@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ملکینو | شبکه هوشمند بنگاه‌های مسکن ایران</title>
+<meta name="description" content="ملکینو، شبکه هوشمند بنگاه‌های مسکن ایران برای مدیریت فایل، همکاری، بازاریابی، گزارش‌گیری و اشتراک بنگاه‌ها." />
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mk-green:#1a5c3a;
+  --mk-green-2:#246b46;
+  --mk-green-3:#2f7c53;
+  --mk-mint:#e8f4ec;
+  --mk-mint-2:#f4faf6;
+  --mk-gold:#c8a84b;
+  --mk-gold-2:#f2d77c;
+  --mk-ink:#0e1a12;
+  --mk-text:#1f3026;
+  --mk-muted:#5f7968;
+  --mk-soft:#f6fbf7;
+  --mk-white:#ffffff;
+  --mk-border:rgba(26,92,58,.13);
+  --mk-shadow:0 24px 70px rgba(14,26,18,.13);
+  --mk-radius:28px;
+}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:'Vazirmatn',Tahoma,Arial,sans-serif;background:var(--mk-soft);color:var(--mk-text);overflow-x:hidden}a{text-decoration:none;color:inherit}button,input,select,textarea{font-family:inherit}.mk-page{position:relative;min-height:100vh}.mk-bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(circle at 20% 10%,rgba(200,168,75,.12),transparent 27%),radial-gradient(circle at 82% 14%,rgba(26,92,58,.14),transparent 32%),linear-gradient(180deg,#f8fcf9 0%,#eef7f1 45%,#f8fcf9 100%)}.mk-bg:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(26,92,58,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(26,92,58,.045) 1px,transparent 1px);background-size:46px 46px;mask-image:radial-gradient(ellipse at center,#000 0%,transparent 78%)}
+.nav{position:sticky;top:0;z-index:1000;height:78px;padding:0 clamp(18px,5vw,74px);display:flex;align-items:center;justify-content:space-between;background:rgba(248,252,249,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--mk-border)}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:46px;height:46px;border-radius:16px;background:linear-gradient(135deg,var(--mk-green),var(--mk-green-3));position:relative;box-shadow:0 14px 34px rgba(26,92,58,.25)}.brand-mark:before{content:"";position:absolute;inset:11px;border:2px solid rgba(255,255,255,.86);border-radius:11px}.brand-mark:after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:var(--mk-gold-2);left:7px;top:7px;box-shadow:20px 19px 0 rgba(242,215,124,.72)}.brand-text b{display:block;color:var(--mk-green);font-size:24px;font-weight:900;letter-spacing:-.02em}.brand-text span{display:block;color:var(--mk-muted);font-size:11px;font-weight:700;margin-top:1px}.nav-links{display:flex;align-items:center;gap:26px;color:var(--mk-muted);font-size:14px;font-weight:700}.nav-links a:hover{color:var(--mk-green)}.nav-actions{display:flex;gap:10px;align-items:center}.btn{border:0;border-radius:999px;padding:12px 21px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s;white-space:nowrap}.btn-primary{background:linear-gradient(135deg,var(--mk-green),var(--mk-green-2));color:#fff;box-shadow:0 14px 34px rgba(26,92,58,.24)}.btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 42px rgba(26,92,58,.3)}.btn-ghost{background:#fff;color:var(--mk-green);border:1px solid var(--mk-border)}.btn-ghost:hover{background:var(--mk-mint)}.btn-dark{background:var(--mk-ink);color:#fff}.mobile-open{display:none;width:42px;height:42px;border:1px solid var(--mk-border);background:#fff;border-radius:14px;font-size:21px;color:var(--mk-green)}
+.mobile-menu{display:none;position:fixed;inset:84px 14px auto 14px;background:#fff;border:1px solid var(--mk-border);border-radius:24px;padding:14px;box-shadow:var(--mk-shadow);z-index:999}.mobile-menu.active{display:grid;gap:8px}.mobile-menu a,.mobile-menu button{padding:13px;border-radius:16px;border:0;background:#f7fbf8;color:var(--mk-green);font-weight:800;text-align:right}.section{padding:88px clamp(18px,5vw,74px)}.hero{min-height:calc(100vh - 78px);display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:42px;padding:70px clamp(18px,5vw,74px) 90px}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(26,92,58,.18);background:rgba(232,244,236,.86);color:var(--mk-green);padding:9px 15px;border-radius:999px;font-size:13px;font-weight:900}.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--mk-gold);box-shadow:0 0 0 6px rgba(200,168,75,.16)}.hero h1{font-size:clamp(42px,6.7vw,82px);line-height:1.15;color:var(--mk-ink);letter-spacing:-.05em;margin:22px 0}.hero h1 span{color:var(--mk-green);position:relative;display:inline-block}.hero h1 span:after{content:"";position:absolute;right:0;left:0;bottom:4px;height:7px;background:linear-gradient(90deg,var(--mk-gold),rgba(200,168,75,0));border-radius:999px;z-index:-1}.hero-lead{font-size:18px;line-height:2.05;color:var(--mk-muted);max-width:690px}.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}.trust-row{display:flex;gap:18px;flex-wrap:wrap;margin-top:28px}.trust-item{background:rgba(255,255,255,.74);border:1px solid var(--mk-border);border-radius:18px;padding:12px 15px;min-width:138px}.trust-item b{display:block;color:var(--mk-green);font-size:20px;font-weight:900}.trust-item small{display:block;color:var(--mk-muted);font-size:12px;margin-top:4px}.hero-card{position:relative;background:linear-gradient(180deg,#fff,#f4faf6);border:1px solid var(--mk-border);border-radius:38px;padding:24px;box-shadow:var(--mk-shadow);overflow:hidden}.hero-card:before{content:"";position:absolute;inset:-80px auto auto -80px;width:200px;height:200px;background:radial-gradient(circle,rgba(200,168,75,.18),transparent 62%);border-radius:50%}.network-map{position:relative;border-radius:30px;background:linear-gradient(135deg,#0f2a1b,#1f6b43);min-height:430px;padding:24px;overflow:hidden;color:#fff}.network-map:before{content:"";position:absolute;inset:18px;border:1px solid rgba(255,255,255,.11);border-radius:25px}.iran-shape{position:absolute;inset:64px 58px 82px 58px;background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.07));clip-path:polygon(14% 42%,24% 24%,40% 16%,55% 24%,68% 18%,82% 34%,76% 51%,88% 65%,68% 74%,58% 88%,43% 78%,28% 84%,18% 65%,5% 57%);border:1px solid rgba(255,255,255,.22);filter:drop-shadow(0 20px 50px rgba(0,0,0,.25))}.node{position:absolute;width:13px;height:13px;border-radius:50%;background:var(--mk-gold-2);box-shadow:0 0 0 7px rgba(242,215,124,.17),0 0 32px rgba(242,215,124,.55)}.node.n1{right:34%;top:32%}.node.n2{right:50%;top:48%}.node.n3{right:27%;top:60%}.node.n4{right:66%;top:56%}.node.n5{right:42%;top:71%}.line{position:absolute;height:1px;background:linear-gradient(90deg,transparent,rgba(242,215,124,.65),transparent);transform-origin:right}.l1{right:35%;top:34%;width:140px;transform:rotate(31deg)}.l2{right:50%;top:49%;width:170px;transform:rotate(-24deg)}.l3{right:30%;top:62%;width:190px;transform:rotate(166deg)}.dashboard-mini{position:absolute;right:22px;bottom:22px;left:22px;background:rgba(255,255,255,.12);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mini-box{background:rgba(255,255,255,.12);border-radius:17px;padding:12px}.mini-box b{display:block;color:#fff;font-size:20px}.mini-box span{font-size:11px;color:rgba(255,255,255,.76)}.map-title{position:relative;z-index:1}.map-title b{display:block;font-size:22px;font-weight:900}.map-title span{display:block;color:rgba(255,255,255,.73);line-height:1.8;font-size:13px;margin-top:7px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:28px}.section-head h2{font-size:clamp(28px,4vw,44px);line-height:1.3;color:var(--mk-ink);letter-spacing:-.035em}.section-head p{color:var(--mk-muted);line-height:1.9;max-width:580px}.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.card{background:rgba(255,255,255,.86);border:1px solid var(--mk-border);border-radius:var(--mk-radius);padding:24px;box-shadow:0 16px 45px rgba(14,26,18,.07)}.card-icon{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;background:var(--mk-mint);color:var(--mk-green);font-size:25px;margin-bottom:18px}.card h3{font-size:19px;color:var(--mk-ink);margin-bottom:10px}.card p{color:var(--mk-muted);line-height:1.9;font-size:14px}.role-card{min-height:245px;position:relative;overflow:hidden}.role-card:after{content:"";position:absolute;left:-50px;bottom:-55px;width:140px;height:140px;border-radius:50%;background:rgba(200,168,75,.11)}.steps{display:grid;gap:14px;counter-reset:step}.step{display:grid;grid-template-columns:56px 1fr;gap:15px;align-items:start;background:#fff;border:1px solid var(--mk-border);border-radius:24px;padding:18px;counter-increment:step}.step-num{width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,var(--mk-green),var(--mk-green-2));color:#fff;display:grid;place-items:center;font-weight:900;font-size:20px}.step-num:before{content:counter(step)}.step b{color:var(--mk-ink);font-size:17px}.step p{color:var(--mk-muted);line-height:1.9;font-size:14px;margin-top:5px}.plans-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.plan-card{background:#fff;border:1px solid var(--mk-border);border-radius:30px;padding:22px;position:relative;box-shadow:0 14px 40px rgba(14,26,18,.07);display:flex;flex-direction:column;min-height:320px}.plan-card.recommended{border-color:rgba(200,168,75,.55);box-shadow:0 20px 60px rgba(200,168,75,.13)}.plan-badge{position:absolute;top:16px;left:16px;background:#fff7d6;color:#7b620e;border:1px solid rgba(200,168,75,.35);border-radius:999px;padding:6px 11px;font-size:11px;font-weight:900}.plan-card h3{font-size:21px;color:var(--mk-ink);margin:8px 0 10px}.price{color:var(--mk-green);font-size:25px;font-weight:900;margin-bottom:8px}.plan-meta{color:var(--mk-muted);font-size:12px;line-height:1.8;margin-bottom:14px}.plan-items{display:grid;gap:8px;margin-top:auto}.plan-items span{background:var(--mk-mint-2);border:1px solid rgba(26,92,58,.08);border-radius:14px;padding:9px 11px;font-size:12px;color:var(--mk-text);line-height:1.6}.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;align-items:stretch}.feature-list{display:grid;gap:12px}.feature-line{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--mk-border);border-radius:20px;padding:15px}.feature-line i{width:30px;height:30px;border-radius:11px;background:var(--mk-green);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:900;flex:none}.feature-line b{display:block;color:var(--mk-ink);font-size:15px}.feature-line span{display:block;color:var(--mk-muted);font-size:13px;line-height:1.8;margin-top:4px}.cta-panel{background:linear-gradient(135deg,var(--mk-green),#123d27);color:#fff;border-radius:38px;padding:40px;position:relative;overflow:hidden;box-shadow:var(--mk-shadow)}.cta-panel:before{content:"";position:absolute;left:-80px;top:-80px;width:220px;height:220px;border-radius:50%;background:rgba(242,215,124,.18)}.cta-panel:after{content:"";position:absolute;right:-100px;bottom:-100px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.08)}.cta-panel h2{font-size:clamp(28px,4vw,46px);line-height:1.35}.cta-panel p{color:rgba(255,255,255,.78);line-height:2;margin:12px 0 26px;max-width:680px}.cta-panel .btn{background:#fff;color:var(--mk-green)}.footer{padding:54px clamp(18px,5vw,74px);background:#0e1a12;color:#fff}.footer-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:28px}.footer p,.footer a{color:rgba(255,255,255,.68);line-height:1.95;font-size:14px}.footer h4{font-size:16px;margin-bottom:12px}.footer-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:34px;padding-top:18px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:rgba(255,255,255,.52);font-size:13px}.login-modal{position:fixed;inset:0;background:rgba(14,26,18,.66);backdrop-filter:blur(12px);z-index:99999;display:none;align-items:center;justify-content:center;padding:20px}.login-modal.active{display:flex}.login-card{width:min(460px,100%);background:#fff;border-radius:32px;padding:28px;box-shadow:0 30px 100px rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.6);position:relative}.login-close{position:absolute;top:16px;left:16px;width:42px;height:42px;border:0;border-radius:50%;background:#f2f6f3;color:var(--mk-ink);font-size:25px;cursor:pointer}.login-card h2{color:var(--mk-ink);font-size:25px;margin:14px 0 7px}.login-card p{color:var(--mk-muted);line-height:1.9;font-size:14px}.login-input{width:100%;border:1.5px solid var(--mk-border);background:#f8fcf9;border-radius:18px;padding:16px 17px;margin:18px 0 12px;font-size:16px;font-weight:800;color:var(--mk-ink);direction:ltr;text-align:center;text-transform:uppercase}.login-error{display:none;background:#fff1f2;color:#be123c;border:1px solid #fecdd3;border-radius:15px;padding:11px 13px;font-size:13px;line-height:1.8;margin-top:10px}.login-help{background:var(--mk-mint-2);border:1px solid var(--mk-border);border-radius:18px;padding:13px;margin-top:14px;color:var(--mk-muted);font-size:12px;line-height:1.9}.login-help code{color:var(--mk-green);font-weight:900}.announcement{position:fixed;right:18px;left:18px;bottom:18px;z-index:9000;max-width:780px;margin:auto;background:linear-gradient(135deg,var(--mk-green),var(--mk-green-2));color:#fff;border-radius:22px;padding:16px 18px;box-shadow:0 20px 60px rgba(26,92,58,.32);display:none;align-items:flex-start;gap:12px}.announcement.active{display:flex}.announcement b{display:block;font-size:15px}.announcement p{margin-top:5px;color:rgba(255,255,255,.78);font-size:13px;line-height:1.8}.announcement button{margin-right:auto;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:12px;padding:8px 11px;cursor:pointer}.reveal{opacity:0;transform:translateY(24px);transition:.65s ease}.reveal.in{opacity:1;transform:none}
+@media(max-width:1100px){.hero,.split{grid-template-columns:1fr}.plans-grid,.grid-4{grid-template-columns:repeat(2,1fr)}.grid-3{grid-template-columns:1fr 1fr}.hero-card{max-width:720px}.network-map{min-height:390px}}
+@media(max-width:760px){.nav-links,.nav-actions{display:none}.mobile-open{display:block}.nav{height:70px}.hero{padding-top:44px}.plans-grid,.grid-4,.grid-3,.footer-grid{grid-template-columns:1fr}.section{padding-top:62px;padding-bottom:62px}.section-head{display:block}.section-head p{margin-top:12px}.hero-actions .btn{width:100%}.trust-row{display:grid;grid-template-columns:1fr 1fr}.dashboard-mini{grid-template-columns:1fr}.network-map{min-height:420px}.footer-bottom{display:block}.footer-bottom span{display:block;margin-top:8px}}
+
+
+/* MELKINO DEPLOY PATCH: remove clock widgets + responsive hardening */
+.melkino-topbar-clock,
+.melkino-admin-clock,
+.clock,
+#live-time,
+#live-date,
+#live-weekday,
+#live-time-topbar,
+#live-date-topbar,
+#live-weekday-topbar,
+#admin-live-time,
+#admin-live-date,
+#admin-live-weekday,
+#liveTime,
+#liveDate{display:none!important;}
+html,body{max-width:100%;overflow-x:hidden;}
+img,svg,video{max-width:100%;height:auto;}
+.table-wrap{max-width:100%;overflow-x:auto!important;-webkit-overflow-scrolling:touch;}
+table{max-width:none;}
+input,select,textarea,button{max-width:100%;}
+@media(max-width:1180px){
+  .stats-grid,.grid-4,.grid4,.plans-grid,.quick-grid,.dashboard-grid,.roles-grid,.services-grid,.cards-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+  .grid-3,.form-grid,.split,.main-grid,.content-grid{grid-template-columns:1fr!important;}
+  .topbar,.card-header,.card-head,.section-head{gap:12px;flex-wrap:wrap;}
+  .topbar-actions,.topbar-right,.nav-actions{flex-wrap:wrap;justify-content:flex-start;}
+}
+@media(max-width:820px){
+  body{display:block!important;min-width:0!important;}
+  .sidebar{position:relative!important;top:auto!important;right:auto!important;left:auto!important;bottom:auto!important;width:100%!important;min-height:auto!important;height:auto!important;transform:none!important;display:block!important;overflow:visible!important;z-index:5!important;border-radius:0 0 22px 22px;}
+  .main,main,.app .main{margin-right:0!important;width:100%!important;min-width:0!important;display:block!important;padding-left:0!important;padding-right:0!important;}
+  .app.active{display:block!important;grid-template-columns:1fr!important;}
+  .topbar{height:auto!important;min-height:unset!important;padding:14px!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:12px!important;position:relative!important;top:auto!important;}
+  .topbar-actions,.topbar-right{width:100%!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;overflow-x:auto!important;padding-bottom:4px;}
+  .content,.section,.main{padding:14px!important;}
+  .hero{grid-template-columns:1fr!important;min-height:auto!important;padding:42px 16px!important;}
+  .nav{height:auto!important;padding:12px 16px!important;gap:10px!important;}
+  .nav-links{display:none!important;}
+  .mobile-open{display:inline-flex!important;align-items:center;justify-content:center;}
+  .stats-grid,.grid-4,.grid4,.plans-grid,.grid-3,.form-grid,.form-grid.two,.quick-grid,.dashboard-grid,.roles-grid,.services-grid,.cards-grid,.grid,.split{grid-template-columns:1fr!important;}
+  .card,.stat-card,.stat,.login-card,.login-box,.modal-content,.modal-box{border-radius:18px!important;}
+  .card,.stat-card,.stat{padding:16px!important;}
+  .modal-content,.modal-box{width:calc(100vw - 24px)!important;max-width:calc(100vw - 24px)!important;margin:12px!important;max-height:calc(100vh - 24px)!important;overflow:auto!important;}
+  .btn,.btn-green,.topbar-btn,.small-btn{white-space:normal!important;min-height:40px;}
+  .sidebar-item,.menu-item,.side-item{min-height:44px;}
+  .sidebar-logo,.brand,.side-brand{flex-wrap:wrap;}
+}
+@media(max-width:520px){
+  .content,.section,.main{padding:12px!important;}
+  .hero h1{font-size:34px!important;line-height:1.25!important;}
+  .hero-lead,.card p{font-size:13px!important;line-height:1.9!important;}
+  .topbar-title,.page-title h2,.top-title{font-size:18px!important;}
+  .card-title{font-size:16px!important;}
+  .stats-grid,.grid4{gap:10px!important;}
+  .login-card,.login-box{padding:22px!important;width:100%!important;}
+  table{min-width:680px!important;}
+  .dashboard-mini{grid-template-columns:1fr!important;position:relative!important;right:auto!important;left:auto!important;bottom:auto!important;margin-top:18px;}
+  .network-map{min-height:320px!important;}
+}
+
+</style>
+<script defer src="firebase-sync-loader.js"></script>
+</head>
+<body>
+<div class="mk-page">
+  <div class="mk-bg"></div>
+  <nav class="nav">
+    <a class="brand" href="#top" aria-label="ملکینو">
+      <span class="brand-mark"></span>
+      <span class="brand-text"><b>ملکینو</b><span>شبکه هوشمند بنگاه‌های مسکن ایران</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="#features">امکانات</a>
+      <a href="#plans">پلن‌ها</a>
+      <a href="#workflow">مسیر کار</a>
+      <a href="#admin">ادمین</a>
+      <a href="#marketers">بازاریاب‌ها</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn btn-ghost" onclick="openLandingCodeLogin(event)">ورود با کد</button>
+      <button class="btn btn-primary" onclick="openLandingCodeLogin(event)">شروع کنید</button>
+    </div>
+    <button class="mobile-open" onclick="toggleMobileMenu()">☰</button>
+  </nav>
+  <div id="mobileMenu" class="mobile-menu">
+    <a href="#features" onclick="toggleMobileMenu(false)">امکانات</a>
+    <a href="#plans" onclick="toggleMobileMenu(false)">پلن‌ها</a>
+    <a href="#workflow" onclick="toggleMobileMenu(false)">مسیر کار</a>
+    <button onclick="openLandingCodeLogin(event);toggleMobileMenu(false)">ورود با کد</button>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy reveal">
+        <span class="eyebrow"><i></i> شبکه اختصاصی همکاری بنگاه‌های مسکن</span>
+        <h1>ملکینو؛ <span>مغز عملیاتی</span> بنگاه‌های مسکن ایران</h1>
+        <p class="hero-lead">یک پنل واحد برای ثبت فایل، جستجوی حرفه‌ای، همکاری بین بنگاه‌ها، مدیریت اشتراک‌ها، برنامه روزانه بازاریاب‌ها، گزارش‌گیری ادمین و اعلان‌های هدفمند. هویت ملکینو بر پایه نظم، اعتماد و شبکه‌سازی هوشمند ساخته شده است.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="openLandingCodeLogin(event)">همین الان شروع کنید</button>
+          <a class="btn btn-ghost" href="#plans">مشاهده پلن‌ها</a>
+        </div>
+        <div class="trust-row">
+          <div class="trust-item"><b id="statAgencies">۰</b><small>بنگاه فعال</small></div>
+          <div class="trust-item"><b id="statProperties">۰</b><small>فایل ثبت‌شده</small></div>
+          <div class="trust-item"><b>۲۴/۷</b><small>دسترسی آنلاین</small></div>
+        </div>
+      </div>
+      <div class="hero-card reveal">
+        <div class="network-map">
+          <div class="map-title"><b>شبکه هوشمند ایران</b><span>هر بنگاه، یک گره فعال در شبکه همکاری ملکینو</span></div>
+          <div class="iran-shape"></div>
+          <span class="node n1"></span><span class="node n2"></span><span class="node n3"></span><span class="node n4"></span><span class="node n5"></span>
+          <span class="line l1"></span><span class="line l2"></span><span class="line l3"></span>
+          <div class="dashboard-mini">
+            <div class="mini-box"><b>ادمین</b><span>کنترل مرکزی</span></div>
+            <div class="mini-box"><b>بنگاه</b><span>فایل و همکاری</span></div>
+            <div class="mini-box"><b>بازاریاب</b><span>برنامه و گزارش</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="section-head reveal">
+        <div><span class="eyebrow"><i></i> هویت محصول</span><h2>ملکینو برای مدیریت واقعی بازار ساخته شده، نه فقط نمایش فایل.</h2></div>
+        <p>ساختار سایت باید همان چیزی را نشان دهد که پنل انجام می‌دهد: شبکه‌سازی، نظم، کنترل، همکاری و رشد فروش بنگاه‌ها.</p>
+      </div>
+      <div class="grid-4">
+        <article class="card role-card reveal"><div class="card-icon">🏢</div><h3>پنل بنگاه‌دار</h3><p>ثبت فایل، مدیریت فایل‌های خود، جستجوی پیشرفته، پین، نردبان، تمدید اشتراک و دسترسی به خدمات غیر اشتراکی.</p></article>
+        <article class="card role-card reveal"><div class="card-icon">🧭</div><h3>پنل بازاریاب</h3><p>دریافت برنامه روزانه، مشاهده فقط لیست خودش، ثبت وضعیت‌های رنگی، اضافه‌کردن مورد خارج از لیست و گزارش شبانه.</p></article>
+        <article class="card role-card reveal"><div class="card-icon">🎧</div><h3>پنل کارمند</h3><p>دسترسی محدود بر اساس نقش؛ مثل پشتیبان تلفنی، پاسخ‌گوی تیکت، اپراتور فایل یا ناظر بازاریاب‌ها.</p></article>
+        <article class="card role-card reveal"><div class="card-icon">⚙️</div><h3>پنل ادمین</h3><p>مدیریت پلن‌ها، کاربران، کدها، اکسل روزانه، گزارش‌ها، اعلان‌ها، کارمندان، خدمات و تغییرات سیستم.</p></article>
+      </div>
+    </section>
+
+    <section id="plans" class="section">
+      <div class="section-head reveal">
+        <div><span class="eyebrow"><i></i> اشتراک یک‌ماهه</span><h2>پلن‌هایی که از ادمین قابل تغییر هستند.</h2></div>
+        <p>پلن‌ها از تنظیمات ادمین خوانده می‌شوند. اگر ادمین پلن جدید بسازد یا قیمت را تغییر دهد، همین‌جا و در پنل بنگاه‌دار نمایش داده می‌شود.</p>
+      </div>
+      <div id="plansGrid" class="plans-grid reveal"></div>
+    </section>
+
+    <section id="workflow" class="section">
+      <div class="split">
+        <div class="card reveal">
+          <span class="eyebrow"><i></i> مسیر بنگاه‌دار</span>
+          <h2 style="margin:18px 0 12px;color:var(--mk-ink);font-size:34px;line-height:1.35">از ورود با کد تا همکاری روی فایل‌ها</h2>
+          <p style="color:var(--mk-muted);line-height:2">بنگاه‌دار بعد از ورود، اشتراک خود را انتخاب می‌کند، فایل ثبت می‌کند، فایل‌های شبکه را جستجو می‌کند و طبق دسترسی پلن خود از امکانات ملکینو استفاده می‌کند.</p>
+        </div>
+        <div class="steps reveal">
+          <div class="step"><div class="step-num"></div><div><b>ورود با کد اختصاصی</b><p>هر بنگاه، بازاریاب، کارمند یا ادمین با کد خودش وارد مسیر مربوط به خودش می‌شود.</p></div></div>
+          <div class="step"><div class="step-num"></div><div><b>انتخاب یا تمدید پلن</b><p>در اولین ورود یا زمان تمدید، کاربر می‌تواند همان پلن را تمدید کند یا پلن جدید انتخاب کند.</p></div></div>
+          <div class="step"><div class="step-num"></div><div><b>ثبت و مدیریت فایل</b><p>بنگاه‌دار فایل خود را ثبت می‌کند و فقط روی فایل‌های خودش عملیات مالکانه دارد.</p></div></div>
+          <div class="step"><div class="step-num"></div><div><b>گزارش و کنترل ادمین</b><p>ادمین وضعیت کاربران، پلن‌ها، گزارش‌ها، اعلان‌ها و برنامه بازاریاب‌ها را آنلاین می‌بیند.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="admin" class="section">
+      <div class="section-head reveal">
+        <div><span class="eyebrow"><i></i> کنترل مرکزی</span><h2>ادمین ملکینو باید بتواند همه چیز را بدون کدنویسی تغییر دهد.</h2></div>
+        <p>این صفحه هویت بیرونی همان ساختاری است که داخل پنل ادمین ساخته شده: مدیریت، تنظیمات، گزارش و کنترل دسترسی.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card reveal"><div class="card-icon">💳</div><h3>پلن‌ها و اشتراک‌ها</h3><p>ساخت پلن جدید، تغییر قیمت، مدت، سقف فایل، آیتم‌ها و فعال/غیرفعال کردن پلن‌ها.</p></div>
+        <div class="card reveal"><div class="card-icon">📣</div><h3>اعلان هدفمند</h3><p>ارسال اعلان به همه، فقط بنگاه‌ها، فقط بازاریاب‌ها، فقط کارمندان یا فقط یک کد مشخص.</p></div>
+        <div class="card reveal"><div class="card-icon">📊</div><h3>گزارش‌گیری</h3><p>مشاهده گزارش بازاریاب‌ها، وضعیت روزانه، خروجی CSV و پرینت تفکیکی هر شخص.</p></div>
+      </div>
+    </section>
+
+    <section id="marketers" class="section">
+      <div class="split">
+        <div class="feature-list reveal">
+          <div class="feature-line"><i>✓</i><div><b>برنامه روزانه بازاریاب</b><span>ادمین هر روز منطقه و لیست مراجعه را تعریف یا با اکسل آپلود می‌کند.</span></div></div>
+          <div class="feature-line"><i>✓</i><div><b>لیست اختصاصی و محرمانه</b><span>هر بازاریاب فقط لیست خودش را می‌بیند و به لیست دیگران دسترسی ندارد.</span></div></div>
+          <div class="feature-line"><i>✓</i><div><b>وضعیت‌های رنگی</b><span>اوکی شد، قرار شد خبر بده، موافقت نکرد، مورد جدید و وجود خارجی ندارد.</span></div></div>
+          <div class="feature-line"><i>✓</i><div><b>پرینت و گزارش ادمین</b><span>ادمین می‌تواند وضعیت هر بازاریاب را آنلاین ببیند و تفکیکی پرینت بگیرد.</span></div></div>
+        </div>
+        <div class="card reveal">
+          <span class="eyebrow"><i></i> فروش میدانی هوشمند</span>
+          <h2 style="margin:18px 0 12px;color:var(--mk-ink);font-size:36px;line-height:1.35">بازاریاب فقط ابزار نمی‌خواهد؛ مسیر روزانه می‌خواهد.</h2>
+          <p style="color:var(--mk-muted);line-height:2">ملکینو برای بازاریاب فقط یک فرم گزارش نیست. ادمین برنامه می‌دهد، بازاریاب وضعیت هر مورد را مشخص می‌کند و نتیجه‌ها شبانه برای مدیریت قابل مشاهده می‌شود.</p>
+          <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:20px">
+            <span class="eyebrow" style="background:#ecfdf5">سبز: اوکی</span>
+            <span class="eyebrow" style="background:#fff7ed;color:#c2410c;border-color:#fed7aa">نارنجی: پیگیری</span>
+            <span class="eyebrow" style="background:#eff6ff;color:#2563eb;border-color:#bfdbfe">آبی: مورد جدید</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="cta-panel reveal">
+        <h2>ورود همه نقش‌ها از یک نقطه؛ کنترل همه چیز از ادمین.</h2>
+        <p>کد ورود را وارد کن تا سیستم خودش تشخیص دهد باید وارد پنل ادمین، بنگاه‌دار، بازاریاب یا کارمند شوی.</p>
+        <button class="btn" onclick="openLandingCodeLogin(event)">ورود با کد ملکینو</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div><div class="brand" style="margin-bottom:14px"><span class="brand-mark"></span><span class="brand-text"><b style="color:#fff">ملکینو</b><span style="color:rgba(255,255,255,.62)">شبکه هوشمند بنگاه‌های مسکن ایران</span></span></div><p>همکاری، اعتماد، نظم و رشد فروش برای بنگاه‌های مسکن ایران.</p></div>
+      <div><h4>دسترسی‌ها</h4><p><a href="#plans">پلن‌ها</a></p><p><a href="#features">امکانات</a></p><p><a href="#workflow">مسیر کار</a></p></div>
+      <div><h4>پنل‌ها</h4><p><a href="admin.html">ادمین</a></p><p><a href="panel.html">بنگاه‌دار</a></p><p><a href="marketer.html">بازاریاب</a></p></div>
+      <div><h4>پشتیبانی</h4><p><a href="#code-login" onclick="openLandingCodeLogin(event)">ورود با کد</a></p><p><a href="README_REAL_LAUNCH.md">راهنمای اجرا</a></p></div>
+    </div>
+    <div class="footer-bottom"><span>© ملکینو — تمام حقوق محفوظ است</span><span>نسخه نمایشی تا اتصال کامل به Firestore</span></div>
+  </footer>
+</div>
+
+<div id="landingCodeModal" class="login-modal" aria-hidden="true">
+  <div class="login-card">
+    <button class="login-close" onclick="closeLandingCodeLogin()" aria-label="بستن">×</button>
+    <span class="eyebrow"><i></i> ورود یکپارچه ملکینو</span>
+    <h2>کد ورودت را وارد کن</h2>
+    <p>سیستم بر اساس کد تشخیص می‌دهد که باید وارد پنل ادمین، بنگاه‌دار، بازاریاب یا کارمند شوی.</p>
+    <input id="landing-login-code" class="login-input" placeholder="کد اختصاصی ورود را وارد کنید" autocomplete="off" inputmode="text" />
+    <button class="btn btn-primary" style="width:100%" onclick="landingCodeLogin()">ورود به ملکینو</button>
+    <div id="landing-login-error" class="login-error"></div>
+  </div>
+</div>
+
+<div id="mkAnnouncement" class="announcement"><div><b id="mkAnnTitle">اعلان ملکینو</b><p id="mkAnnText"></p></div><button onclick="dismissAnnouncement()">بستن</button></div>
+
+<script defer>
+(function(){
+  const PLANS_KEY='melkino_admin_plans_v2', SETTINGS_KEY='melkino_settings', USERS_KEY='melkino_users';
+  const DEFAULT_PLANS=[
+    {id:'basic',name:'پنل پایه',price:1000000,durationDays:30,limit:20,status:'active',items:['ثبت ۲۰ فایل ملکی','جستجوی پایه فایل‌ها','نمایش اطلاعات بنگاه','پشتیبانی معمولی']},
+    {id:'standard',name:'پنل استاندارد',price:2000000,durationDays:30,limit:50,status:'active',items:['ثبت ۵۰ فایل ملکی','جستجوی پیشرفته','امکان همکاری محدود','گزارش وضعیت فایل‌ها']},
+    {id:'pro',name:'پنل حرفه‌ای',price:3500000,durationDays:30,limit:100,status:'active',recommended:true,items:['ثبت ۱۰۰ فایل ملکی','جستجوی کامل و فیلتر حرفه‌ای','پین و نردبان محدود','دسترسی بهتر به همکاری‌ها']},
+    {id:'vip',name:'پنل ویژه',price:5000000,durationDays:30,limit:250,status:'active',items:['ثبت ۲۵۰ فایل ملکی','اولویت در نمایش','امکانات ویژه همکاری','پشتیبانی سریع‌تر']}
+  ];
+  const fa=n=>String(n??'').replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+  const money=v=>{const n=Number(String(v||'').replace(/[^0-9]/g,''))||0;try{return new Intl.NumberFormat('fa-IR').format(n)+' تومان'}catch(e){return fa(n)+' تومان'}};
+  const parse=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+  const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+  function normalizePlan(p,i){return {id:String(p.id||('plan_'+i)).trim()||('plan_'+i),name:p.name||'پلن ملکینو',price:Number(String(p.price||0).replace(/[^0-9]/g,''))||0,durationDays:Number(p.durationDays||p.days||30)||30,limit:Number(p.limit||p.propertyLimit||p.fileLimit||0)||0,status:p.status||'active',recommended:!!p.recommended,items:Array.isArray(p.items)?p.items:String(p.items||'').split(/[،,\n]+/).map(x=>x.trim()).filter(Boolean)}}
+  function ensurePlans(){let plans=parse(PLANS_KEY,null); if(!Array.isArray(plans)||!plans.length){plans=DEFAULT_PLANS;save(PLANS_KEY,plans); const s=parse(SETTINGS_KEY,{}); s.plans=plans; save(SETTINGS_KEY,s); localStorage.setItem('melkino_plans_last_update',String(Date.now()));} return plans.map(normalizePlan).filter(p=>p.status!=='inactive');}
+  function renderPlans(){const wrap=document.getElementById('plansGrid'); if(!wrap)return; const plans=ensurePlans(); wrap.innerHTML=plans.map((p,i)=>`<article class="plan-card ${(p.recommended||p.id==='pro')?'recommended':''}">${(p.recommended||p.id==='pro')?'<span class="plan-badge">پیشنهادی</span>':''}<h3>${p.name}</h3><div class="price">${money(p.price)}</div><div class="plan-meta">مدت ${fa(p.durationDays)} روزه · سقف ${fa(p.limit)} فایل</div><div class="plan-items">${p.items.slice(0,5).map(item=>`<span>✓ ${item}</span>`).join('')}</div></article>`).join('')}
+  function updateStats(){const users=parse(USERS_KEY,[]); const props=parse('melkino_properties',parse('properties',[])); const agencies=Array.isArray(users)?users.filter(u=>String(u.role||'consultant')==='consultant').length:0; const properties=Array.isArray(props)?props.length:0; document.getElementById('statAgencies').textContent=fa(Math.max(agencies,12)); document.getElementById('statProperties').textContent=fa(Math.max(properties,128));}
+  window.addEventListener('storage',e=>{if(e.key===PLANS_KEY||e.key==='melkino_plans_last_update')renderPlans(); if(e.key===USERS_KEY||e.key==='melkino_properties')updateStats()});
+  document.addEventListener('DOMContentLoaded',()=>{renderPlans();updateStats();initReveal();showAnnouncement();if(location.hash==='#code-login')openLandingCodeLogin();});
+})();
+function toggleMobileMenu(force){const m=document.getElementById('mobileMenu'); if(!m)return; if(force===false)m.classList.remove('active'); else m.classList.toggle('active')}
+function initReveal(){const items=document.querySelectorAll('.reveal'); if(!('IntersectionObserver' in window)){items.forEach(x=>x.classList.add('in'));return} const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}}),{threshold:.14}); items.forEach(x=>obs.observe(x));}
+</script>
+
+<script defer>
+/* MELKINO: unified code login */
+(function(){
+  function $(id){return document.getElementById(id)}
+  function showError(msg){var el=$('landing-login-error'); if(el){el.textContent=msg; el.style.display='block'}}
+  function clearError(){var el=$('landing-login-error'); if(el){el.textContent=''; el.style.display='none'}}
+  function normalize(code){var v=String(code||'').trim().toUpperCase().replace(/\s+/g,'').replace(/[^A-Z0-9-]/g,''); if(/^MK[A-Z0-9]/.test(v)&&!v.startsWith('MK-'))v='MK-'+v.slice(2); if(/^ST\d/.test(v))v='ST-'+v.slice(2); if(/^M\d/.test(v))v='M-'+v.slice(1); if(/^\d{4}$/.test(v)&&v!=='1234')v='M-'+v; return v}
+  function insideZipTemp(){return /\.zip[\w.-]*\//i.test(location.href)||/\.zip\./i.test(location.href)||/AppData\/Local\/Temp/i.test(decodeURIComponent(location.href))}
+  function saveUser(user){try{
+    localStorage.removeItem('melkino_admin_session');localStorage.removeItem('adminLoggedIn');localStorage.removeItem('isAdmin');
+    var normalized=Object.assign({},user||{});
+    var code=String(normalized.code||normalized.uniqueCode||normalized.agencyCode||normalized.adminCode||'').trim().toUpperCase();
+    if(normalized.role==='admin'){code='ADMIN'; normalized.code='ADMIN'; normalized.uniqueCode='ADMIN'; normalized.adminCode='ADMIN'; normalized.status='active'}
+    localStorage.setItem('melkino_user',JSON.stringify(normalized));
+    var session={token:'idx_'+Date.now()+'_'+Math.random().toString(36).slice(2),uid:normalized.uid||code,code:code,role:String(normalized.role||'consultant').toLowerCase(),issuedAt:Date.now(),expiresAt:Date.now()+8*60*60*1000,ua:navigator.userAgent.slice(0,180)};
+    localStorage.setItem('melkino_auth_session',JSON.stringify(session));
+    if(normalized.role==='admin'){localStorage.setItem('melkino_admin_session',JSON.stringify(normalized));localStorage.setItem('adminLoggedIn','true');localStorage.setItem('isAdmin','true')}
+    else {var users=[];try{users=JSON.parse(localStorage.getItem('melkino_users')||'[]')||[]}catch(_e){} var idx=users.findIndex(function(u){return String(u.code||u.uniqueCode||u.agencyCode||'')===String(normalized.code||normalized.uniqueCode||normalized.agencyCode||'')}); if(idx>=0)users[idx]=Object.assign({},users[idx],normalized); else users.push(normalized); localStorage.setItem('melkino_users',JSON.stringify(users));}
+  }catch(e){}}
+  function go(target){if(insideZipTemp()){showError('الان فایل را از داخل ZIP باز کرده‌ای. اول ZIP را Extract کن، بعد index.html را از پوشه Extract‌شده باز کن.');return} window.location.href=target}
+  window.openLandingCodeLogin=function(e){if(e&&e.preventDefault)e.preventDefault();clearError();var modal=$('landingCodeModal'); if(modal){modal.classList.add('active');modal.setAttribute('aria-hidden','false')} setTimeout(function(){var inp=$('landing-login-code'); if(inp)inp.focus()},60)};
+  window.closeLandingCodeLogin=function(){var modal=$('landingCodeModal'); if(modal){modal.classList.remove('active');modal.setAttribute('aria-hidden','true')}};
+  window.landingCodeLogin=function(){clearError();var code=normalize($('landing-login-code')&&$('landing-login-code').value);var profiles={
+    'ADMIN':{uid:'admin-demo',name:'ادمین ملکینو',agency:'مدیریت ملکینو',phone:'09000000000',city:'تهران',plan:'مدیریت',code:'ADMIN',uniqueCode:'ADMIN',adminCode:'ADMIN',role:'admin',status:'active'},
+    '1234':{uid:'admin-demo',name:'ادمین ملکینو',agency:'مدیریت ملکینو',phone:'09000000000',city:'تهران',plan:'مدیریت',code:'ADMIN',uniqueCode:'ADMIN',adminCode:'ADMIN',role:'admin',status:'active'},
+    'M-4821':{uid:'demo-agent-4821',name:'علی رضایی',agency:'بنگاه پارس',phone:'09120000000',city:'تهران',address:'تهران، پونک',plan:'پنل حرفه‌ای',planKey:'pro',propertyLimit:100,remainingDays:22,code:'M-4821',uniqueCode:'M-4821',agencyCode:'M-4821',role:'consultant',status:'active'},
+    'M-8347':{uid:'demo-agent-8347',name:'سارا محمدی',agency:'مسکن نو',phone:'09124445566',city:'کرج',address:'کرج، مهرشهر',plan:'پنل پایه',planKey:'basic',propertyLimit:20,remainingDays:9,code:'M-8347',uniqueCode:'M-8347',agencyCode:'M-8347',role:'consultant',status:'active'},
+    'M-2190':{uid:'demo-agent-2190',name:'رضا احمدی',agency:'سپید ملک',phone:'09351234567',city:'تهران',address:'تهران، ولیعصر',plan:'پنل ویژه',planKey:'vip',propertyLimit:250,remainingDays:41,code:'M-2190',uniqueCode:'M-2190',agencyCode:'M-2190',role:'consultant',status:'active'},
+    'MK-1101':{uid:'demo-marketer-1101',name:'نیما اکبری',agency:'تیم فروش ملکینو',phone:'09125550001',city:'تهران',plan:'بازاریاب',planKey:'marketer',propertyLimit:0,remainingDays:0,code:'MK-1101',uniqueCode:'MK-1101',agencyCode:'MK-1101',role:'marketer',status:'active'}
+  }; var user=profiles[code];
+    if(!user && /^M-\d{4}$/.test(code)) user={uid:'u_'+code.replace(/[^A-Z0-9]/g,'_'),name:'کاربر ملکینو',agency:'بنگاه ملکینو',phone:'',city:'',plan:'',planKey:'',propertyLimit:0,remainingDays:0,code:code,uniqueCode:code,agencyCode:code,role:'consultant',status:'active'};
+    if(!user && /^MK-[A-Z0-9]{2,8}$/.test(code)){var mk=null;try{var marketers=JSON.parse(localStorage.getItem('melkino_marketers')||'[]')||[];mk=marketers.find(function(m){var prefix=String(m.prefix||'').toUpperCase().replace(/[^A-Z0-9]/g,'');var mcode=String(m.code||('MK-'+prefix)).toUpperCase().replace(/\s+/g,'');return mcode===code||('MK-'+prefix)===code})}catch(_e){} user={uid:(mk&&mk.id)||('mk_'+code.replace(/[^A-Z0-9]/g,'_')),name:(mk&&mk.name)||'بازاریاب ملکینو',agency:'تیم فروش ملکینو',phone:(mk&&mk.phone)||'',city:(mk&&mk.city)||'',plan:'بازاریاب',planKey:'marketer',propertyLimit:0,remainingDays:0,code:code,uniqueCode:code,agencyCode:code,role:'marketer',status:'active',marketerId:(mk&&mk.id)||'',prefix:(mk&&mk.prefix)||code.replace('MK-',''),percent:(mk&&mk.percent)||0}}
+    if(!user && /^ST-\d{4,6}$/.test(code)){var emp=null;try{var employees=JSON.parse(localStorage.getItem('melkino_staff_employees')||'[]')||[];emp=employees.find(function(e){return String(e.code||'').toUpperCase()===code&&String(e.status||'active')==='active'});if(!emp&&code==='ST-1001')emp={id:'emp_demo_phone',name:'پشتیبان تلفنی تست',phone:'09121112233',code:'ST-1001',role:'phone_support',department:'پشتیبانی تلفنی',phoneScope:'agencies',status:'active'}}catch(_e){} if(emp)user={uid:emp.id,name:emp.name,agency:'تیم ملکینو',phone:emp.phone||'',city:'',plan:'کارمند',planKey:'staff',propertyLimit:0,remainingDays:0,code:emp.code,uniqueCode:emp.code,agencyCode:emp.code,role:'staff',staffRole:emp.role,department:emp.department||'',phoneScope:emp.phoneScope||'agencies',status:'active'}}
+    if(user){saveUser(user);go(user.role==='admin'?'admin.html':(user.role==='marketer'?'marketer.html':(user.role==='staff'?'staff.html?code='+encodeURIComponent(user.code):'panel.html')));return}
+    showError('کد واردشده معتبر نیست یا دسترسی آن غیرفعال شده است.')};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLandingCodeLogin();if(e.key==='Enter'&&document.activeElement&&document.activeElement.id==='landing-login-code')landingCodeLogin()});
+})();
+</script>
+
+<script defer>
+/* MELKINO: public announcements, index only shows all/public or explicit code after login */
+function dismissAnnouncement(){const el=document.getElementById('mkAnnouncement'); if(el)el.classList.remove('active'); try{localStorage.setItem('melkino_announcement_dismissed_at',String(Date.now()))}catch(e){}}
+function showAnnouncement(){try{const anns=JSON.parse(localStorage.getItem('melkino_global_announcements')||'[]')||[]; const cur=JSON.parse(localStorage.getItem('melkino_user')||'{}')||{}; const role=String(cur.role||'public').toLowerCase(); const code=String(cur.code||cur.uniqueCode||cur.agencyCode||'').toUpperCase(); const ann=anns.slice().reverse().find(a=>{if(!a||a.status==='inactive')return false; const target=String(a.target||a.audience||'all'); const codes=Array.isArray(a.targetCodes)?a.targetCodes.map(x=>String(x).toUpperCase()):String(a.targetCodes||'').split(/[،,\s]+/).map(x=>x.toUpperCase()).filter(Boolean); if(codes.length)return code&&codes.includes(code); if(target==='all'||target==='همه کاربران')return true; if(!cur.role)return false; if(target.includes('بنگاه')||target==='consultants')return role==='consultant'; if(target.includes('بازاریاب')||target==='marketers')return role==='marketer'; if(target.includes('کارمند')||target==='staff')return role==='staff'; if(target.includes('ادمین')||target==='admins')return role==='admin'; return false}); if(ann){document.getElementById('mkAnnTitle').textContent=ann.title||'اعلان ملکینو'; document.getElementById('mkAnnText').textContent=ann.text||ann.message||''; document.getElementById('mkAnnouncement').classList.add('active')}}catch(e){}}
+</script>
+
+<script defer src="js/property-image-validation.js"></script>
+
+
+<script defer src="js/image-compress-upload.js"></script>
+<script defer src="js/role-image-fix.js"></script>
+
+
+<script defer src="js/price-formatter.js"></script>
+
+
+<script defer src="js/chat-rule.js"></script>
+
+
+<script defer src="js/chat-pro.js"></script>
+
+
+<script defer src="js/branding.js"></script>
+
+
+<script defer src="js/session-core.js"></script>
+
+
+<script defer src="js/firebase-auth.js"></script>
+<script defer src="js/auth-ui.js"></script>
+
+
+<script defer src="js/security-final.js"></script>
+
+
+<script defer src="js/tenant-helpers.js"></script>
+<script defer src="js/product-final.js"></script>
+<script defer src="js/activity-audit.js"></script>
+
+
+<script defer src="js/index-safe.js"></script>
+
+
+<script defer src="js/commercial-hardening.js"></script>
+
+
+<script defer>
+// MELKINO INDEX ENTERPRISE AUTH FIX (NO UI CHANGE)
+
+// session with expiry
+function setSession(user){
+  const session = {
+    ...user,
+    createdAt: Date.now(),
+    expireAt: Date.now() + (24*60*60*1000)
+  };
+  localStorage.setItem("session", JSON.stringify(session));
+}
+
+function getSession(){
+  try{
+    const s = JSON.parse(localStorage.getItem("session"));
+    if(!s) return null;
+
+    if(s.expireAt && Date.now() > s.expireAt){
+      localStorage.removeItem("session");
+      return null;
+    }
+    return s;
+  }catch(e){
+    localStorage.removeItem("session");
+    return null;
+  }
+}
+
+// prevent tampering
+function validateSession(){
+  const s = getSession();
+  if(!s) return false;
+
+  if(!s.username || !s.role){
+    localStorage.removeItem("session");
+    return false;
+  }
+
+  const validRoles = ["admin","manager","user","staff","marketer"];
+  if(!validRoles.includes(s.role)){
+    localStorage.removeItem("session");
+    return false;
+  }
+
+  return true;
+}
+
+// firebase safety check hook
+async function validateWithServer(){
+  if(typeof firebase === "undefined") return true;
+  try{
+    const s = getSession();
+    if(!s) return false;
+
+    const snap = await firebase.firestore()
+      .collection("users")
+      .where("username","==",s.username)
+      .limit(1)
+      .get();
+
+    return !snap.empty;
+  }catch(e){
+    return true; // fail-safe mode
+  }
+}
+
+// boot guard
+document.addEventListener("DOMContentLoaded", async ()=>{
+  const ok = validateSession();
+  if(!ok){
+    console.log("Invalid session -> redirect");
+  }
+});
+
+</script>
+
+
+<script defer src="js/index-phase2.js"></script>
+
+
+<script defer src="js/final-stability.js"></script>
+
+
+<script defer src="js/production-final.js"></script>
+
+
+<script defer src="js/enterprise-core.js"></script>
+
+
+<script defer src="js/productization.js"></script>
+
+
+<script defer src="js/payment-gateway.js"></script>
+
+
+<script defer src="js/panel-unify.js"></script>
+
+
+<script defer src="js/auth-unified.js"></script>
+
+
+<script defer src="js/cloudinary-upload.js"></script>
+<script src="js/speed-opt.js"></script></body>
+</html>

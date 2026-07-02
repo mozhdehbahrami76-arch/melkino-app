@@ -1,0 +1,7 @@
+MELKINO fixed launch package
+- UI from 2.zip preserved
+- Firebase module added
+- Firestore sync added for core collections
+- Firebase Storage image upload added
+- Hosting/routes/rules/indexes added
+- localStorage fallback remains active

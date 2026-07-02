@@ -1,0 +1,6 @@
+MELKINO PATCH - MARKETER ASSIGNMENT EXTRA STATUSES
+- Added status: extra / مورد جدید خارج از لیست with blue color.
+- Added status: nonexistent / وجود خارجی ندارد / غیرفعال with purple color.
+- Marketers can add out-of-list items from their own panel.
+- Admin can view, filter, print, and export these statuses.
+- Each marketer still sees only their own assignments.

@@ -1,0 +1,18 @@
+
+MELKINO PRODUCT FINAL - NO UI CHANGE
+
+Added files only:
+- js/product-final.js
+- js/activity-audit.js
+- js/tenant-helpers.js
+
+What it adds:
+- Multi-role route access
+- Multi-agency helper layer
+- Subscription status check
+- Audit logs
+- Click/form activity logs
+- Product-ready SaaS logic layer
+
+No visual design changes were made.
+No original files were removed.

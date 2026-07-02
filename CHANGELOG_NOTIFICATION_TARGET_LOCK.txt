@@ -1,0 +1,6 @@
+MELKINO UPDATE - Targeted notifications
+
+- Admin can enter specific recipient codes for announcements.
+- If recipient codes exist, only those exact users see the notice.
+- If no recipient code exists, role-based targeting is used.
+- Supports agency, marketer, staff, admin and all users.

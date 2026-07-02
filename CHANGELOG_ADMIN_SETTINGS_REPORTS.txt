@@ -1,0 +1,7 @@
+MELKINO admin settings/report patch
+- Added Settings section in admin sidebar.
+- Added plan management without coding: add/delete plans, edit price, file limit, plan items and status.
+- Plan settings now affect code generation pricing, file limits, and access list.
+- Added user/owner info management table in Settings.
+- Added code management table in Settings: activate, deactivate, delete codes.
+- Added Daily Report section with selectable modules and CSV export.

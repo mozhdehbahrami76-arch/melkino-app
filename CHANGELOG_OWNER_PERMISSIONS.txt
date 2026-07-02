@@ -1,0 +1,10 @@
+MELKINO OWNER PERMISSIONS PATCH
+
+- In the agency panel, delete and pin actions are now shown only in "ملک‌های من" for properties owned by the current logged-in agency code.
+- Explore and Advanced Search no longer show delete/pin actions, even when the current user can see the property in the network.
+- For the current user's own property shown inside Explore/Search, the card displays: "ملک شما — مدیریت فقط از بخش ملک‌های من".
+- Runtime permission guards were added:
+  - removeProperty() blocks panel users from deleting non-owned properties.
+  - openPinModal() blocks panel users from pinning non-owned properties.
+  - doPinConfirm() re-checks ownership before applying pin.
+- Admin permissions are unchanged; admin can still manage all properties.

@@ -1,0 +1,14 @@
+{
+  "name": "melkino-launch",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MELKINO static Firebase Hosting launch package",
+  "scripts": {
+    "serve": "firebase emulators:start --only hosting,firestore,storage",
+    "deploy": "firebase deploy --only hosting,firestore:rules,firestore:indexes,storage",
+    "deploy:hosting": "firebase deploy --only hosting"
+  },
+  "devDependencies": {
+    "firebase-tools": "latest"
+  }
+}

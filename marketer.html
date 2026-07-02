@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پنل بازاریاب ملکینو</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#1a5c3a;--green2:#246b46;--green3:#2e8055;--greenlight:#e8f4ec;--gold:#c8a84b;--gold2:#e0c070;--black:#0e1a12;--text:#1e2d24;--muted:#5a7a62;--muted2:#8aab92;--bg:#f5faf6;--white:#fff;--border:rgba(26,92,58,.12);--danger:#c0392b;--orange:#b67818;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Vazirmatn',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+button,input,select,textarea{font-family:'Vazirmatn',sans-serif}
+.login-screen{min-height:100vh;display:grid;place-items:center;padding:28px;background:radial-gradient(circle at top right,rgba(26,92,58,.18),transparent 36%),radial-gradient(circle at bottom left,rgba(200,168,75,.16),transparent 38%),var(--bg)}
+.login-card{width:min(460px,100%);background:#fff;border:1px solid var(--border);border-radius:30px;box-shadow:0 30px 90px rgba(26,92,58,.14);padding:32px;text-align:right}
+.login-logo{display:flex;align-items:center;gap:12px;margin-bottom:24px}.logo-mark{width:48px;height:48px;border-radius:17px;background:linear-gradient(145deg,var(--green),var(--green3));display:grid;place-items:center;color:#fff;font-weight:900;font-size:20px}.login-logo b{font-size:24px;color:var(--green)}.login-logo span{display:block;color:var(--muted);font-size:12px;margin-top:3px}.login-card h1{font-size:26px;color:var(--black);margin-bottom:10px}.login-card p{font-size:14px;color:var(--muted);line-height:1.9;margin-bottom:22px}.login-input{height:56px;border:1px solid var(--border);background:#f8fbf9;border-radius:18px;padding:0 16px;outline:none;width:100%;font-size:18px;font-weight:900;text-align:center;direction:ltr;color:var(--black)}.login-input:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(26,92,58,.12);background:#fff}.btn{border:0;border-radius:16px;padding:12px 18px;font-weight:900;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}.btn-green{background:linear-gradient(135deg,var(--green),var(--green3));color:#fff;box-shadow:0 14px 28px rgba(26,92,58,.24)}.btn-green:hover{transform:translateY(-2px);box-shadow:0 20px 38px rgba(26,92,58,.32)}.btn-light{background:var(--greenlight);color:var(--green)}.btn-ghost{background:#fff;border:1px solid var(--border);color:var(--green)}.login-actions{display:grid;gap:10px;margin-top:14px}.hint{background:#f8faf8;border:1px dashed var(--border);border-radius:18px;padding:13px;color:var(--muted);font-size:12px;line-height:1.9;margin-top:14px}.hint code{background:#e2eee6;border-radius:8px;padding:2px 7px;color:var(--green);font-weight:900}.app{display:none;min-height:100vh}.app.active{display:grid;grid-template-columns:280px 1fr}.sidebar{background:var(--black);color:#d9eadf;min-height:100vh;padding:22px 18px;position:sticky;top:0}.brand{display:flex;align-items:center;gap:12px;margin-bottom:24px;padding:8px}.brand-icon{width:46px;height:46px;border-radius:16px;background:linear-gradient(145deg,var(--green),var(--gold));display:grid;place-items:center;color:#fff;font-weight:900}.brand-name{font-weight:900;font-size:21px;color:#fff}.brand-sub{font-size:11px;color:rgba(255,255,255,.58);margin-top:3px}.profile-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:16px;margin-bottom:20px}.profile-name{font-size:16px;font-weight:900;color:#fff}.profile-code{display:inline-flex;margin-top:9px;background:rgba(200,168,75,.14);color:var(--gold2);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:900;direction:ltr}.profile-meta{font-size:12px;color:rgba(255,255,255,.6);line-height:1.8;margin-top:8px}.menu{display:grid;gap:8px}.menu-item{border:0;background:transparent;color:rgba(255,255,255,.72);border-radius:16px;padding:13px 14px;text-align:right;cursor:pointer;font-weight:700;display:flex;align-items:center;gap:10px}.menu-item:hover,.menu-item.active{background:rgba(255,255,255,.1);color:#fff}.main{padding:28px 32px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:24px}.page-title h2{font-size:28px;color:var(--black);margin-bottom:6px}.page-title p{color:var(--muted);font-size:14px}.clock{background:#fff;border:1px solid var(--border);border-radius:22px;padding:12px 16px;box-shadow:0 8px 24px rgba(26,92,58,.06);min-width:220px;text-align:center}.clock .time{font-size:22px;font-weight:900;color:var(--green);direction:ltr}.clock .date{font-size:12px;color:var(--muted);margin-top:4px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}.stat{background:#fff;border:1px solid var(--border);border-radius:24px;padding:20px;box-shadow:0 10px 30px rgba(26,92,58,.06);position:relative;overflow:hidden}.stat:before{content:'';position:absolute;top:-36px;left:-36px;width:100px;height:100px;border-radius:50%;background:rgba(26,92,58,.06)}.stat-icon{font-size:26px;margin-bottom:12px}.stat-num{font-size:28px;font-weight:900;color:var(--green);direction:ltr}.stat-label{font-size:13px;color:var(--muted);margin-top:4px}.panel{display:none}.panel.active{display:block}.card{background:#fff;border:1px solid var(--border);border-radius:26px;padding:22px;box-shadow:0 12px 34px rgba(26,92,58,.06);margin-bottom:18px}.card-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}.card-title{font-size:18px;font-weight:900;color:var(--black)}.card-sub{font-size:12px;color:var(--muted);margin-top:4px}.form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.form-grid.two{grid-template-columns:repeat(2,1fr)}.field{display:grid;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:var(--muted);font-weight:800}.input{height:46px;border:1px solid var(--border);border-radius:15px;background:#f9fcfa;padding:0 13px;color:var(--text);outline:none}.input:focus,textarea.input:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(26,92,58,.09);background:#fff}textarea.input{height:104px;padding:12px;resize:vertical;line-height:1.8}.quality{display:flex;gap:9px;flex-wrap:wrap}.chip{background:#f8fbf9;border:1px solid var(--border);border-radius:999px;padding:9px 13px;font-size:12px;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:6px}.chip input{accent-color:var(--green)}.notice{border-radius:18px;padding:14px 16px;background:var(--greenlight);color:var(--green);border:1px solid rgba(26,92,58,.12);font-size:13px;line-height:1.9}.table-wrap{overflow:auto;border:1px solid var(--border);border-radius:20px}table{width:100%;border-collapse:collapse;min-width:760px;background:#fff}th,td{padding:13px 14px;border-bottom:1px solid rgba(26,92,58,.08);font-size:13px;text-align:right}th{background:#f5faf6;color:var(--green);font-weight:900}tr:last-child td{border-bottom:0}.badge{display:inline-flex;border-radius:999px;padding:5px 9px;font-size:11px;font-weight:900}.badge.green{background:var(--greenlight);color:var(--green)}.badge.gold{background:#fff6df;color:#9b7412}.badge.gray{background:#f2f5f3;color:var(--muted)}.row-actions{display:flex;gap:8px;flex-wrap:wrap}.small-btn{border:0;border-radius:10px;padding:7px 10px;font-size:12px;font-weight:800;cursor:pointer}.small-green{background:var(--greenlight);color:var(--green)}.small-red{background:#fdecea;color:var(--danger)}.empty{text-align:center;color:var(--muted2);padding:24px!important}.client-list{display:grid;gap:12px}.client-item{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#f8fbf9;border:1px solid var(--border);border-radius:18px;padding:14px}.client-name{font-weight:900;color:var(--black)}.client-meta{font-size:12px;color:var(--muted);margin-top:4px}.toast{position:fixed;left:20px;bottom:20px;z-index:9999;background:var(--black);color:#fff;border-radius:16px;padding:13px 16px;box-shadow:0 18px 50px rgba(0,0,0,.22);display:none;font-size:13px}.toast.show{display:block;animation:pop .25s ease}@keyframes pop{from{transform:translateY(10px);opacity:0}to{transform:translateY(0);opacity:1}}@media(max-width:980px){.app.active{grid-template-columns:1fr}.sidebar{position:relative;min-height:auto}.main{padding:22px}.grid4{grid-template-columns:repeat(2,1fr)}.form-grid,.form-grid.two{grid-template-columns:1fr}.topbar{align-items:stretch;flex-direction:column}.clock{text-align:right}.menu{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.grid4{grid-template-columns:1fr}.main{padding:16px}.sidebar{padding:16px}.menu{grid-template-columns:1fr}}
+
+
+/* MELKINO DEPLOY PATCH: remove clock widgets + responsive hardening */
+.melkino-topbar-clock,
+.melkino-admin-clock,
+.clock,
+#live-time,
+#live-date,
+#live-weekday,
+#live-time-topbar,
+#live-date-topbar,
+#live-weekday-topbar,
+#admin-live-time,
+#admin-live-date,
+#admin-live-weekday,
+#liveTime,
+#liveDate{display:none!important;}
+html,body{max-width:100%;overflow-x:hidden;}
+img,svg,video{max-width:100%;height:auto;}
+.table-wrap{max-width:100%;overflow-x:auto!important;-webkit-overflow-scrolling:touch;}
+table{max-width:none;}
+input,select,textarea,button{max-width:100%;}
+@media(max-width:1180px){
+  .stats-grid,.grid-4,.grid4,.plans-grid,.quick-grid,.dashboard-grid,.roles-grid,.services-grid,.cards-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+  .grid-3,.form-grid,.split,.main-grid,.content-grid{grid-template-columns:1fr!important;}
+  .topbar,.card-header,.card-head,.section-head{gap:12px;flex-wrap:wrap;}
+  .topbar-actions,.topbar-right,.nav-actions{flex-wrap:wrap;justify-content:flex-start;}
+}
+@media(max-width:820px){
+  body{display:block!important;min-width:0!important;}
+  .sidebar{position:relative!important;top:auto!important;right:auto!important;left:auto!important;bottom:auto!important;width:100%!important;min-height:auto!important;height:auto!important;transform:none!important;display:block!important;overflow:visible!important;z-index:5!important;border-radius:0 0 22px 22px;}
+  .main,main,.app .main{margin-right:0!important;width:100%!important;min-width:0!important;display:block!important;padding-left:0!important;padding-right:0!important;}
+  .app.active{display:block!important;grid-template-columns:1fr!important;}
+  .topbar{height:auto!important;min-height:unset!important;padding:14px!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:12px!important;position:relative!important;top:auto!important;}
+  .topbar-actions,.topbar-right{width:100%!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;overflow-x:auto!important;padding-bottom:4px;}
+  .content,.section,.main{padding:14px!important;}
+  .hero{grid-template-columns:1fr!important;min-height:auto!important;padding:42px 16px!important;}
+  .nav{height:auto!important;padding:12px 16px!important;gap:10px!important;}
+  .nav-links{display:none!important;}
+  .mobile-open{display:inline-flex!important;align-items:center;justify-content:center;}
+  .stats-grid,.grid-4,.grid4,.plans-grid,.grid-3,.form-grid,.form-grid.two,.quick-grid,.dashboard-grid,.roles-grid,.services-grid,.cards-grid,.grid,.split{grid-template-columns:1fr!important;}
+  .card,.stat-card,.stat,.login-card,.login-box,.modal-content,.modal-box{border-radius:18px!important;}
+  .card,.stat-card,.stat{padding:16px!important;}
+  .modal-content,.modal-box{width:calc(100vw - 24px)!important;max-width:calc(100vw - 24px)!important;margin:12px!important;max-height:calc(100vh - 24px)!important;overflow:auto!important;}
+  .btn,.btn-green,.topbar-btn,.small-btn{white-space:normal!important;min-height:40px;}
+  .sidebar-item,.menu-item,.side-item{min-height:44px;}
+  .sidebar-logo,.brand,.side-brand{flex-wrap:wrap;}
+}
+@media(max-width:520px){
+  .content,.section,.main{padding:12px!important;}
+  .hero h1{font-size:34px!important;line-height:1.25!important;}
+  .hero-lead,.card p{font-size:13px!important;line-height:1.9!important;}
+  .topbar-title,.page-title h2,.top-title{font-size:18px!important;}
+  .card-title{font-size:16px!important;}
+  .stats-grid,.grid4{gap:10px!important;}
+  .login-card,.login-box{padding:22px!important;width:100%!important;}
+  table{min-width:680px!important;}
+  .dashboard-mini{grid-template-columns:1fr!important;position:relative!important;right:auto!important;left:auto!important;bottom:auto!important;margin-top:18px;}
+  .network-map{min-height:320px!important;}
+}
+
+</style>
+
+<!-- MELKINO PATCH: marketer daily route assignments styles -->
+<style>
+.mk-task-toolbar{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.mk-task-card{background:#fff;border:1px solid rgba(26,92,58,.12);border-radius:22px;padding:18px;box-shadow:0 10px 28px rgba(26,92,58,.06)}.mk-task-title{font-size:18px;font-weight:900;color:#0e1a12;margin-bottom:6px}.mk-task-sub{font-size:12px;color:#5a7a62;line-height:1.8}.mk-task-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.mk-task-grid .full{grid-column:1/-1}.mk-task-label{font-size:12px;color:#5a7a62;font-weight:800;margin-bottom:7px;display:block}.mk-task-input{width:100%;height:46px;border:1px solid rgba(26,92,58,.14);border-radius:15px;background:#f9fcfa;padding:0 13px;font-family:inherit;outline:none;color:#1e2d24}.mk-task-input:focus{border-color:#1a5c3a;box-shadow:0 0 0 4px rgba(26,92,58,.09);background:#fff}textarea.mk-task-input{height:130px;padding:12px;line-height:1.8;resize:vertical}.mk-task-actions{display:flex;gap:8px;flex-wrap:wrap}.mk-task-btn{border:0;border-radius:13px;padding:10px 14px;font-family:inherit;font-weight:900;cursor:pointer}.mk-task-btn.green{background:#e8f4ec;color:#1a5c3a}.mk-task-btn.dark{background:#0e1a12;color:#fff}.mk-task-btn.gold{background:#fff6df;color:#9b7412}.mk-task-btn.red{background:#fdecea;color:#c0392b}.mk-task-stats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:16px}.mk-status-card{border-radius:18px;padding:15px;border:1px solid rgba(26,92,58,.09);background:#fff}.mk-status-card b{font-size:22px;color:#0e1a12;display:block}.mk-status-card span{font-size:12px;color:#5a7a62}.mk-status-card.pending{background:#f8fafc}.mk-status-card.ok{background:#ecfdf5}.mk-status-card.callback{background:#fff7ed}.mk-status-card.rejected{background:#fef2f2}.mk-status-card.extra{background:#eff6ff}.mk-status-card.nonexistent{background:#f3e8ff}.mk-task-table{width:100%;border-collapse:collapse;min-width:900px}.mk-task-table th,.mk-task-table td{padding:12px;border-bottom:1px solid rgba(26,92,58,.08);font-size:12px;text-align:right;vertical-align:top}.mk-task-table th{background:#f5faf6;color:#1a5c3a;font-weight:900}.mk-status-badge{display:inline-flex;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:900}.mk-status-badge.pending{background:#f1f5f9;color:#475569}.mk-status-badge.ok{background:#dcfce7;color:#166534}.mk-status-badge.callback{background:#ffedd5;color:#9a3412}.mk-status-badge.rejected{background:#fee2e2;color:#991b1b}.mk-status-badge.extra{background:#dbeafe;color:#1d4ed8}.mk-status-badge.nonexistent{background:#ede9fe;color:#5b21b6}.mk-row-extra{background:rgba(59,130,246,.045)}.mk-row-nonexistent{background:rgba(124,58,237,.055);opacity:.78}.mk-row-nonexistent td{text-decoration:none}.mk-status-select{height:36px;border:1px solid rgba(26,92,58,.14);border-radius:12px;background:#fff;padding:0 8px;font-family:inherit}.mk-note-input{height:36px;border:1px solid rgba(26,92,58,.14);border-radius:12px;background:#fff;padding:0 10px;font-family:inherit;min-width:160px}.mk-print-only{display:none}@media(max-width:900px){.mk-task-toolbar,.mk-task-grid,.mk-task-stats{grid-template-columns:1fr}.mk-task-grid .full{grid-column:auto}}@media print{body *{visibility:hidden}.mk-print-area,.mk-print-area *{visibility:visible}.mk-print-area{position:absolute;inset:0;padding:20px}.mk-no-print{display:none!important}}
+</style>
+
+<script defer src="firebase-sync-loader.js"></script>
+</head>
+<body>
+<section id="login-screen" class="login-screen">
+  <div class="login-card">
+    <div class="login-logo"><div class="logo-mark">M</div><div><b>MELKINO</b><span>پنل اختصاصی بازاریاب</span></div></div>
+    <h1>ورود بازاریاب</h1>
+    <p>کد بازاریاب را وارد کن تا پنل گزارش شبانه و گزارش عملکردت باز شود.</p>
+    <input id="login-code" class="login-input" placeholder="مثلاً MK-1101 یا MK-NMA" autocomplete="off" dir="ltr">
+    <div class="login-actions">
+      <button class="btn btn-green" onclick="loginMarketer()">ورود به پنل بازاریاب ←</button>
+      <a class="btn btn-ghost" href="index.html">بازگشت به صفحه اصلی</a>
+    </div>
+    <div class="hint">کد تست: <code>MK-1101</code><br>اگر در ادمین بازاریاب تعریف کرده باشی، همان کد مثل <code>MK-NMA</code> هم اینجا وارد می‌شود.</div>
+  </div>
+</section>
+
+<div id="app" class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-icon">M</div><div><div class="brand-name">ملکینو</div><div class="brand-sub">Marketer Panel</div></div></div>
+    <div class="profile-card">
+      <div class="profile-name" id="mk-name">بازاریاب ملکینو</div>
+      <div class="profile-code" id="mk-code">MK-1101</div>
+      <div class="profile-meta"><span id="mk-phone">—</span><br>پیش‌شماره مشتری: <b id="mk-prefix" dir="ltr">M-11</b></div>
+    </div>
+    <nav class="menu">
+      <button class="menu-item active" onclick="showTab('dashboard',this)">📊 داشبورد</button>
+      <button class="menu-item" onclick="showTab('nightly',this)">🌙 گزارش شبانه</button>
+      <button class="menu-item" onclick="showTab('history',this)">🗂 سابقه گزارش‌ها</button>
+      <button class="menu-item" onclick="showTab('clients',this)">👥 مشتری‌های معرفی‌شده</button>
+      <button class="menu-item" onclick="showTab('profile',this)">👤 پروفایل</button>
+      <button class="menu-item" onclick="logout()">🚪 خروج</button>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div class="page-title"><h2 id="page-title">داشبورد بازاریاب</h2><p id="page-sub">گزارش کار، مشتری‌های معرفی‌شده و عملکرد روزانه</p></div>
+    </div>
+
+    <div class="grid4">
+      <div class="stat"><div class="stat-icon">🌙</div><div class="stat-num" id="stat-reports">۰</div><div class="stat-label">گزارش ثبت‌شده</div></div>
+      <div class="stat"><div class="stat-icon">📞</div><div class="stat-num" id="stat-calls">۰</div><div class="stat-label">تماس‌های امروز</div></div>
+      <div class="stat"><div class="stat-icon">🚶</div><div class="stat-num" id="stat-visits">۰</div><div class="stat-label">مراجعه حضوری امروز</div></div>
+      <div class="stat"><div class="stat-icon">🔑</div><div class="stat-num" id="stat-codes">۰</div><div class="stat-label">کدهای منتسب</div></div>
+    </div>
+
+    <section class="panel active" id="panel-dashboard">
+      <div class="card">
+        <div class="card-head"><div><div class="card-title">خلاصه وضعیت امروز</div><div class="card-sub">اگر هنوز گزارش امشب ثبت نشده، از همین صفحه وارد بخش گزارش شبانه شو.</div></div><button class="btn btn-green" onclick="showTab('nightly')">ثبت گزارش امشب</button></div>
+        <div class="notice" id="today-status">در حال بررسی گزارش امروز...</div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div><div class="card-title">آخرین گزارش‌های ثبت‌شده</div><div class="card-sub">۳ گزارش آخر بازاریاب</div></div><button class="btn btn-light" onclick="showTab('history')">مشاهده همه</button></div>
+        <div class="table-wrap"><table><thead><tr><th>تاریخ</th><th>تماس</th><th>مراجعه</th><th>مشتری جدید</th><th>کیفیت روز</th></tr></thead><tbody id="latest-reports"></tbody></table></div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-nightly">
+      <div class="card">
+        <div class="card-head"><div><div class="card-title">فرم گزارش کار شبانه</div><div class="card-sub">هر شب بعد از پایان کار، گزارش روز را ثبت کن. اگر همان تاریخ قبلاً ثبت شده باشد، گزارش به‌روزرسانی می‌شود.</div></div><span class="badge gold">گزارش روزانه</span></div>
+        <form id="nightly-form" onsubmit="saveNightlyReport(event)">
+          <div class="form-grid">
+            <div class="field"><label>تاریخ گزارش</label><input class="input" id="r-date" type="date" required></div>
+            <div class="field"><label>منطقه فعالیت امروز</label><input class="input" id="r-area" placeholder="مثلاً پونک، سعادت‌آباد، مهرشهر"></div>
+            <div class="field"><label>ساعت کاری</label><input class="input" id="r-hours" placeholder="مثلاً ۱۰ تا ۲۰"></div>
+            <div class="field"><label>تعداد تماس‌ها</label><input class="input" id="r-calls" type="number" min="0" value="0"></div>
+            <div class="field"><label>مراجعه حضوری / ویزیت</label><input class="input" id="r-visits" type="number" min="0" value="0"></div>
+            <div class="field"><label>جلسه موفق</label><input class="input" id="r-meetings" type="number" min="0" value="0"></div>
+            <div class="field"><label>مشتری/بنگاه جدید</label><input class="input" id="r-new-leads" type="number" min="0" value="0"></div>
+            <div class="field"><label>کدهای درخواست‌شده</label><input class="input" id="r-code-requests" type="number" min="0" value="0"></div>
+            <div class="field"><label>قرارداد/ثبت نهایی</label><input class="input" id="r-closed" type="number" min="0" value="0"></div>
+            <div class="field full"><label>کیفیت روز</label><div class="quality"><label class="chip"><input type="radio" name="quality" value="عالی" checked> عالی</label><label class="chip"><input type="radio" name="quality" value="خوب"> خوب</label><label class="chip"><input type="radio" name="quality" value="متوسط"> متوسط</label><label class="chip"><input type="radio" name="quality" value="نیاز به پیگیری"> نیاز به پیگیری</label></div></div>
+            <div class="field full"><label>مشتری‌ها یا بنگاه‌هایی که امروز صحبت شد</label><textarea class="input" id="r-contacts" placeholder="نام، شماره، منطقه، نتیجه صحبت..."></textarea></div>
+            <div class="field full"><label>برنامه پیگیری فردا</label><textarea class="input" id="r-tomorrow" placeholder="چه کسانی باید فردا پیگیری شوند؟"></textarea></div>
+            <div class="field full"><label>مشکلات، نیازها یا توضیحات مهم</label><textarea class="input" id="r-notes" placeholder="هر نکته‌ای که ادمین باید بداند..."></textarea></div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;"><button class="btn btn-green" type="submit">ثبت گزارش امشب</button><button class="btn btn-light" type="button" onclick="clearForm()">پاک کردن فرم</button></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-history">
+      <div class="card">
+        <div class="card-head"><div><div class="card-title">سابقه گزارش‌های شبانه</div><div class="card-sub">فقط گزارش‌های همین بازاریاب نمایش داده می‌شود.</div></div><button class="btn btn-light" onclick="exportReportsCSV()">خروجی CSV</button></div>
+        <div class="table-wrap"><table><thead><tr><th>تاریخ</th><th>منطقه</th><th>تماس</th><th>مراجعه</th><th>مشتری جدید</th><th>کد درخواستی</th><th>کیفیت</th><th>عملیات</th></tr></thead><tbody id="reports-tbody"></tbody></table></div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-clients">
+      <div class="card">
+        <div class="card-head"><div><div class="card-title">مشتری‌ها و کدهای منتسب</div><div class="card-sub">کدهایی که با پیش‌شماره این بازاریاب در ادمین ساخته شده‌اند.</div></div><span class="badge green" id="client-count">۰ مورد</span></div>
+        <div id="clients-list" class="client-list"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-profile">
+      <div class="card">
+        <div class="card-head"><div><div class="card-title">پروفایل بازاریاب</div><div class="card-sub">اطلاعات این بخش از کد ورود یا تعریف بازاریاب در پنل ادمین خوانده می‌شود.</div></div></div>
+        <div class="form-grid two">
+          <div class="field"><label>نام بازاریاب</label><input class="input" id="p-name" readonly></div>
+          <div class="field"><label>کد بازاریاب</label><input class="input" id="p-code" readonly dir="ltr"></div>
+          <div class="field"><label>موبایل</label><input class="input" id="p-phone" readonly dir="ltr"></div>
+          <div class="field"><label>درصد پورسانت</label><input class="input" id="p-percent" readonly></div>
+          <div class="field full"><label>پیش‌شماره کد مشتری</label><input class="input" id="p-prefix" readonly dir="ltr"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script defer>
+(function(){
+  const USER_KEY='melkino_user', MARKETERS_KEY='melkino_marketers', CODES_KEY='melkino_codes', REPORTS_KEY='melkino_marketer_daily_reports';
+  const $=id=>document.getElementById(id);
+  const read=(k,f)=>{try{const raw=localStorage.getItem(k);return raw?JSON.parse(raw):f}catch{return f}};
+  const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+  const toFa=v=>String(v??0).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+  const esc=v=>String(v??'').replace(/[&<>'"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[ch]));
+  const todayISO=()=>new Date().toISOString().slice(0,10);
+  const normalize=code=>{let v=String(code||'').trim().toUpperCase().replace(/\s+/g,'').replace(/[^A-Z0-9-]/g,''); if(/^MK[A-Z0-9]/.test(v)&&!v.startsWith('MK-')) v='MK-'+v.slice(2); return v;};
+  let user=null;
+  function toast(msg){const t=$('toast'); if(!t)return; t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2600)}
+  function findMarketer(code){
+    const clean=normalize(code);
+    const list=read(MARKETERS_KEY,[]);
+    return list.find(m=>{
+      const prefix=String(m.prefix||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+      const mcode=normalize(m.code||('MK-'+prefix));
+      return mcode===clean || ('MK-'+prefix)===clean;
+    });
+  }
+  function userFromCode(code){
+    const clean=normalize(code);
+    const demo = clean==='MK-1101' ? {id:'demo-marketer-1101',name:'نیما اکبری',phone:'09125550001',prefix:'11',percent:10,code:'MK-1101'} : null;
+    const m=findMarketer(clean)||demo;
+    if(!m && !/^MK-[A-Z0-9]{2,8}$/.test(clean)) return null;
+    const prefix=String((m&&m.prefix)||clean.replace('MK-','')).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);
+    return {uid:(m&&m.id)||('mk_'+prefix),marketerId:(m&&m.id)||'',role:'marketer',name:(m&&m.name)||'بازاریاب ملکینو',phone:(m&&m.phone)||'',city:(m&&m.city)||'',agency:'تیم فروش ملکینو',code:clean,uniqueCode:clean,agencyCode:clean,prefix,percent:Number((m&&m.percent)||0),plan:'بازاریاب',planKey:'marketer',status:'active'};
+  }
+  window.loginMarketer=function(){
+    const u=userFromCode($('login-code').value);
+    if(!u){toast('کد بازاریاب معتبر نیست. نمونه: MK-1101');return}
+    localStorage.removeItem('melkino_admin_session');
+    write(USER_KEY,u);
+    user=u;
+    boot();
+  };
+  function currentUser(){
+    const u=read(USER_KEY,null);
+    if(u&&u.role==='marketer') return u;
+    return null;
+  }
+  function prefixFor(u){return String(u?.prefix||u?.code?.replace('MK-','')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8)}
+  function reports(){return read(REPORTS_KEY,[])}
+  function myReports(){const c=user.code; const id=user.marketerId||user.uid; return reports().filter(r=>r.marketerCode===c || (id&&r.marketerId===id)).sort((a,b)=>String(b.date).localeCompare(String(a.date)) || Number(b.createdAt||0)-Number(a.createdAt||0))}
+  function myCodes(){const prefix=prefixFor(user); const all=read(CODES_KEY,[]); return all.filter(c=>String(c.marketerId||'')===String(user.marketerId||'__') || String(c.marketerName||'')===String(user.name||'') || String(c.marketerPrefix||'').toUpperCase()===prefix || String(c.code||'').toUpperCase().startsWith('M-'+prefix))}
+  function setText(id,v){const el=$(id); if(el)el.textContent=v}
+  function setVal(id,v){const el=$(id); if(el)el.value=v??''}
+  function updateClock(){
+    const d=new Date();
+    try{setText('live-time',new Intl.DateTimeFormat('fa-IR',{hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(d)); setText('live-date',new Intl.DateTimeFormat('fa-IR',{weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(d));}catch{setText('live-time',d.toLocaleTimeString()); setText('live-date',d.toLocaleDateString())}
+  }
+  function renderProfile(){
+    const prefix=prefixFor(user);
+    setText('mk-name',user.name||'بازاریاب ملکینو'); setText('mk-code',user.code||'—'); setText('mk-phone',user.phone||'بدون شماره'); setText('mk-prefix','M-'+prefix);
+    setVal('p-name',user.name||''); setVal('p-code',user.code||''); setVal('p-phone',user.phone||''); setVal('p-percent',user.percent?toFa(user.percent)+'٪':'—'); setVal('p-prefix','M-'+prefix);
+  }
+  function renderStats(){
+    const list=myReports(); const today=todayISO(); const todayReports=list.filter(r=>r.date===today); const todayCalls=todayReports.reduce((s,r)=>s+Number(r.calls||0),0); const todayVisits=todayReports.reduce((s,r)=>s+Number(r.visits||0),0); const codes=myCodes();
+    setText('stat-reports',toFa(list.length)); setText('stat-calls',toFa(todayCalls)); setText('stat-visits',toFa(todayVisits)); setText('stat-codes',toFa(codes.length));
+    const status=$('today-status'); if(status){status.innerHTML=todayReports.length?`✅ گزارش امروز ثبت شده است. تماس: <b>${toFa(todayCalls)}</b>، مراجعه حضوری: <b>${toFa(todayVisits)}</b>، مشتری جدید: <b>${toFa(todayReports.reduce((s,r)=>s+Number(r.newLeads||0),0))}</b>`:`هنوز برای امروز گزارش شبانه ثبت نشده است. از بخش «گزارش شبانه» گزارش امشب را وارد کن.`}
+  }
+  function renderReports(){
+    const list=myReports(); const latest=$('latest-reports'); const tbody=$('reports-tbody');
+    const row=r=>`<tr><td>${esc(r.date)}</td><td>${toFa(r.calls||0)}</td><td>${toFa(r.visits||0)}</td><td>${toFa(r.newLeads||0)}</td><td><span class="badge green">${esc(r.quality||'—')}</span></td></tr>`;
+    if(latest) latest.innerHTML=list.slice(0,3).map(row).join('')||`<tr><td colspan="5" class="empty">هنوز گزارشی ثبت نشده است.</td></tr>`;
+    if(tbody) tbody.innerHTML=list.map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(r.area||'—')}</td><td>${toFa(r.calls||0)}</td><td>${toFa(r.visits||0)}</td><td>${toFa(r.newLeads||0)}</td><td>${toFa(r.codeRequests||0)}</td><td><span class="badge ${r.quality==='نیاز به پیگیری'?'gold':'green'}">${esc(r.quality||'—')}</span></td><td class="row-actions"><button class="small-btn small-green" onclick="editReport('${esc(r.id)}')">ویرایش</button><button class="small-btn small-red" onclick="deleteReport('${esc(r.id)}')">حذف</button></td></tr>`).join('')||`<tr><td colspan="8" class="empty">گزارشی برای نمایش وجود ندارد.</td></tr>`;
+  }
+  function renderClients(){
+    const list=myCodes(); setText('client-count',toFa(list.length)+' مورد'); const box=$('clients-list'); if(!box)return;
+    box.innerHTML=list.map(c=>`<div class="client-item"><div><div class="client-name">${esc(c.name||c.customerName||'مشتری بدون نام')}</div><div class="client-meta">کد: <b dir="ltr">${esc(c.code||'—')}</b> | پلن: ${esc(c.plan||'—')} | موبایل: <span dir="ltr">${esc(c.phone||'—')}</span></div></div><span class="badge green">${esc(c.status||'فعال')}</span></div>`).join('')||`<div class="notice">هنوز کدی با پیش‌شماره این بازاریاب در پنل ادمین ساخته نشده است.</div>`;
+  }
+  function renderAll(){renderProfile(); renderStats(); renderReports(); renderClients();}
+  window.showTab=function(name,btn){
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active')); const p=$('panel-'+name); if(p)p.classList.add('active');
+    document.querySelectorAll('.menu-item').forEach(x=>x.classList.remove('active')); if(btn)btn.classList.add('active'); else {const buttons=[...document.querySelectorAll('.menu-item')]; const b=buttons.find(x=>x.getAttribute('onclick')?.includes("'"+name+"'")); if(b)b.classList.add('active')}
+    const titles={dashboard:['داشبورد بازاریاب','گزارش کار، مشتری‌های معرفی‌شده و عملکرد روزانه'],nightly:['گزارش شبانه','ثبت گزارش هر شب برای بررسی ادمین'],history:['سابقه گزارش‌ها','آرشیو گزارش‌های شبانه همین بازاریاب'],clients:['مشتری‌های معرفی‌شده','کدهای منتسب به این بازاریاب'],profile:['پروفایل بازاریاب','اطلاعات حساب و پیش‌شماره کد مشتری']};
+    setText('page-title',titles[name]?.[0]||'پنل بازاریاب'); setText('page-sub',titles[name]?.[1]||''); if(name==='nightly') loadTodayForm();
+  };
+  function getQuality(){return document.querySelector('input[name="quality"]:checked')?.value||'خوب'}
+  function loadTodayForm(){
+    const date=todayISO(); if(!$('r-date').value) $('r-date').value=date;
+    const existing=myReports().find(r=>r.date===$('r-date').value); if(existing) fillForm(existing);
+  }
+  function fillForm(r){
+    setVal('r-date',r.date); setVal('r-area',r.area); setVal('r-hours',r.hours); setVal('r-calls',r.calls); setVal('r-visits',r.visits); setVal('r-meetings',r.meetings); setVal('r-new-leads',r.newLeads); setVal('r-code-requests',r.codeRequests); setVal('r-closed',r.closed); setVal('r-contacts',r.contacts); setVal('r-tomorrow',r.tomorrow); setVal('r-notes',r.notes); const q=document.querySelector(`input[name="quality"][value="${CSS.escape(r.quality||'خوب')}"]`); if(q)q.checked=true;
+  }
+  window.clearForm=function(){document.getElementById('nightly-form').reset(); $('r-date').value=todayISO(); toast('فرم پاک شد.')};
+  window.saveNightlyReport=function(e){
+    e.preventDefault(); const date=$('r-date').value||todayISO(); const all=reports(); const idBase=user.code+'_'+date; const existingIndex=all.findIndex(r=>(r.id===idBase)||(r.marketerCode===user.code&&r.date===date));
+    const item={id:existingIndex>=0?all[existingIndex].id:idBase,marketerId:user.marketerId||user.uid,marketerCode:user.code,marketerName:user.name,prefix:prefixFor(user),date,area:$('r-area').value.trim(),hours:$('r-hours').value.trim(),calls:Number($('r-calls').value||0),visits:Number($('r-visits').value||0),meetings:Number($('r-meetings').value||0),newLeads:Number($('r-new-leads').value||0),codeRequests:Number($('r-code-requests').value||0),closed:Number($('r-closed').value||0),quality:getQuality(),contacts:$('r-contacts').value.trim(),tomorrow:$('r-tomorrow').value.trim(),notes:$('r-notes').value.trim(),createdAt:existingIndex>=0?all[existingIndex].createdAt:Date.now(),updatedAt:Date.now()};
+    if(existingIndex>=0) all[existingIndex]=item; else all.push(item); write(REPORTS_KEY,all); renderAll(); toast('گزارش شبانه ثبت شد.'); showTab('history');
+  };
+  window.editReport=function(id){const r=myReports().find(x=>x.id===id); if(!r)return; showTab('nightly'); fillForm(r); toast('گزارش برای ویرایش بارگذاری شد.')};
+  window.deleteReport=function(id){if(!confirm('این گزارش حذف شود؟'))return; write(REPORTS_KEY,reports().filter(r=>r.id!==id)); renderAll(); toast('گزارش حذف شد.')};
+  window.exportReportsCSV=function(){
+    const rows=myReports(); if(!rows.length){toast('گزارشی برای خروجی وجود ندارد.');return}
+    const header=['date','marketerCode','marketerName','area','calls','visits','meetings','newLeads','codeRequests','closed','quality','contacts','tomorrow','notes'];
+    const csv='\ufeff'+[header.join(','),...rows.map(r=>header.map(h=>'"'+String(r[h]??'').replace(/"/g,'""')+'"').join(','))].join('\n');
+    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})); a.download='melkino-marketer-reports.csv'; a.click(); URL.revokeObjectURL(a.href);
+  };
+  window.logout=function(){localStorage.removeItem(USER_KEY); location.href='index.html'};
+  function boot(){
+    user=currentUser(); if(!user){$('login-screen').style.display='grid'; $('app').classList.remove('active'); return}
+    $('login-screen').style.display='none'; $('app').classList.add('active'); if($('r-date')) $('r-date').value=todayISO(); renderAll();
+  }
+  document.addEventListener('DOMContentLoaded',()=>{boot(); document.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.activeElement?.id==='login-code')loginMarketer()});});
+})();
+</script>
+
+<!-- MELKINO PUBLIC ANNOUNCEMENTS START -->
+<style>
+.mk-global-announcement{position:fixed;right:18px;left:18px;bottom:18px;z-index:999999;max-width:780px;margin:auto;background:linear-gradient(135deg,#1a5c3a,#246b46);color:#fff;border-radius:22px;padding:16px 18px;box-shadow:0 20px 60px rgba(26,92,58,.32);display:none;align-items:flex-start;gap:12px;font-family:inherit}.mk-global-announcement.active{display:flex}.mk-global-announcement .mkga-icon{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.14);display:grid;place-items:center;flex-shrink:0}.mk-global-announcement b{display:block;font-size:15px;margin-bottom:6px}.mk-global-announcement span{display:block;font-size:13px;line-height:1.9;opacity:.94}.mk-global-announcement small{display:block;margin-top:6px;opacity:.75}.mk-global-announcement button{margin-right:auto;width:34px;height:34px;border:0;border-radius:12px;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;font-size:18px;line-height:1}
+</style>
+<script defer>
+(function(){
+  function normalizeAnnCode(v){v=String(v||'').trim().toUpperCase().replace(/\s+/g,'').replace(/[^A-Z0-9-]/g,''); if(/^MK[A-Z0-9]/.test(v)&&!v.startsWith('MK-'))v='MK-'+v.slice(2); if(/^ST[A-Z0-9]/.test(v)&&!v.startsWith('ST-'))v='ST-'+v.slice(2); if(/^M\d/.test(v)&&!v.startsWith('M-'))v='M-'+v.slice(1); if(/^\d{4}$/.test(v)&&v!=='1234')v='M-'+v; return v;}
+  function readObj(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+  function currentIdentity(){
+    const staff=readObj('melkino_staff_session');
+    const admin=readObj('melkino_admin_session');
+    const user=readObj('melkino_user');
+    const u=staff||admin||user||{};
+    const code=normalizeAnnCode(u.code||u.uniqueCode||u.agencyCode||u.marketerCode||u.staffCode||'');
+    let role=u.role||'';
+    const path=(location.pathname||'').toLowerCase();
+    if(path.includes('admin')) role='admin';
+    else if(path.includes('marketer')) role='marketer';
+    else if(path.includes('staff')) role='staff';
+    else if(path.includes('panel')) role='agency';
+    else if(!role) role='guest';
+    if(role==='consultant') role='agency';
+    return {role, code};
+  }
+  function role(){return currentIdentity().role;}
+  function safe(k,fb){try{return JSON.parse(localStorage.getItem(k)||'')||fb}catch(e){return fb}}
+  function eligible(a,r){
+    if(!a||a.status!=='active')return false;
+    if(a.expire){const end=new Date(a.expire+'T23:59:59'); if(end<new Date())return false;}
+    const id=currentIdentity();
+    const codes=(a.codes||a.recipients||[]).map(normalizeAnnCode).filter(Boolean);
+    if(codes.length) return !!id.code && codes.includes(id.code);
+    return a.target==='all'||a.target===r;
+  }
+  function showAnn(){
+    const r=role(), list=safe('melkino_global_announcements',[]).filter(a=>eligible(a,r));
+    let box=document.getElementById('mk-global-announcement');
+    if(!box){box=document.createElement('div'); box.id='mk-global-announcement'; box.className='mk-global-announcement'; document.body.appendChild(box);}
+    if(!list.length){box.classList.remove('active');return;}
+    const a=list[0]; const seen=localStorage.getItem('mk_seen_ann_'+a.id);
+    if(seen){box.classList.remove('active');return;}
+    const pr={normal:'اطلاعیه',important:'اطلاعیه مهم',urgent:'فوری'}[a.priority]||'اطلاعیه';
+    box.innerHTML='<div class="mkga-icon">📣</div><div><b>'+pr+' — '+(a.title||'اعلان ملکینو')+'</b><span>'+(a.message||'')+'</span><small>ثبت‌شده: '+(a.createdAt||'—')+'</small></div><button type="button" onclick="localStorage.setItem(\'mk_seen_ann_'+a.id+'\',\'1\');document.getElementById(\'mk-global-announcement\').classList.remove(\'active\')">×</button>';
+    box.classList.add('active');
+  }
+  document.addEventListener('DOMContentLoaded',showAnn);
+  window.addEventListener('storage',e=>{if(e.key==='melkino_global_announcements'||e.key==='melkino_announcements_last_update')showAnn();});
+})();
+</script>
+<!-- MELKINO PUBLIC ANNOUNCEMENTS END -->
+
+
+<!-- MELKINO PATCH: daily assignments for marketers - marketer panel -->
+<script defer>
+(function(){
+  const KEY='melkino_marketer_daily_assignments';
+  const $=id=>document.getElementById(id);
+  const qa=(s,r=document)=>Array.from(r.querySelectorAll(s));
+  const read=(k,d=[])=>{try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch(e){return d}};
+  const write=(k,v)=>{localStorage.setItem(k,JSON.stringify(v)); window.dispatchEvent(new Event('storage'));};
+  const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  const fa=n=>String(n??0).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+  const today=()=>new Date().toISOString().slice(0,10);
+  const statusMap={pending:'پیگیری نشده',ok:'اوکی شد',callback:'قرار شد خبر بده',rejected:'موافقت نکرد',extra:'مورد جدید خارج از لیست',nonexistent:'وجود خارجی ندارد / غیرفعال'};
+  const statusClass=s=>({pending:'pending',ok:'ok',callback:'callback',rejected:'rejected',extra:'extra',nonexistent:'nonexistent'}[s]||'pending');
+  function toast(msg){ if(window.toast) window.toast(msg); else alert(msg); }
+  function norm(c){return String(c||'').trim().toUpperCase()}
+  function currentUser(){try{return window.user||JSON.parse(localStorage.getItem('melkino_user')||'{}')}catch(e){return {}}}
+  function myAssignments(){const u=currentUser(); const code=norm(u.code||u.uniqueCode||u.agencyCode); const id=String(u.marketerId||u.uid||''); return read(KEY,[]).filter(a=>norm(a.marketerCode)===code || (id&&String(a.marketerId||'')===id)).sort((a,b)=>String(b.date).localeCompare(String(a.date))||Number(b.createdAt||0)-Number(a.createdAt||0));}
+  function ensureMenu(){if($('mk-my-assign-menu'))return; const btn=document.createElement('button'); btn.id='mk-my-assign-menu'; btn.className='menu-item'; btn.setAttribute('onclick',"showTab('assignments',this); renderMyAssignments();"); btn.innerHTML='📍 برنامه امروز'; const menu=document.querySelector('.menu'); const ref=qa('.menu-item').find(x=>(x.textContent||'').includes('گزارش شبانه')); if(ref) ref.insertAdjacentElement('beforebegin',btn); else menu?.appendChild(btn);}
+  function ensurePanel(){if($('panel-assignments'))return; const main=document.querySelector('.main')||document.body; const sec=document.createElement('section'); sec.className='panel'; sec.id='panel-assignments'; sec.innerHTML=`
+    <div class="card">
+      <div class="card-head"><div><div class="card-title">برنامه روزانه من</div><div class="card-sub">فقط لیست اختصاصی خودت نمایش داده می‌شود؛ لیست هیچ بازاریاب دیگری را نمی‌بینی.</div></div><button class="btn btn-light" onclick="renderMyAssignments()">بروزرسانی</button></div>
+      <div class="mk-task-stats">
+        <div class="mk-status-card pending"><b id="my-asg-pending">۰</b><span>پیگیری نشده</span></div>
+        <div class="mk-status-card ok"><b id="my-asg-ok">۰</b><span>اوکی شد</span></div>
+        <div class="mk-status-card callback"><b id="my-asg-callback">۰</b><span>قرار شد خبر بده</span></div>
+        <div class="mk-status-card rejected"><b id="my-asg-rejected">۰</b><span>موافقت نکرد</span></div>
+        <div class="mk-status-card extra"><b id="my-asg-extra">۰</b><span>خارج از لیست</span></div>
+        <div class="mk-status-card nonexistent"><b id="my-asg-nonexistent">۰</b><span>وجود ندارد</span></div>
+      </div>
+      <div class="form-grid two" style="margin-bottom:14px">
+        <div class="field"><label>تاریخ</label><input type="date" class="input" id="my-asg-date" onchange="renderMyAssignments()"></div>
+        <div class="field"><label>وضعیت</label><select class="input" id="my-asg-status" onchange="renderMyAssignments()"><option value="">همه</option><option value="pending">پیگیری نشده</option><option value="ok">اوکی شد</option><option value="callback">قرار شد خبر بده</option><option value="rejected">موافقت نکرد</option><option value="extra">مورد جدید خارج از لیست</option><option value="nonexistent">وجود خارجی ندارد / غیرفعال</option></select></div>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>تاریخ</th><th>منطقه</th><th>مورد</th><th>شماره</th><th>آدرس/توضیح</th><th>وضعیت</th><th>یادداشت شبانه</th><th>ثبت نتیجه</th></tr></thead><tbody id="my-asg-tbody"></tbody></table></div>
+    </div>`; main.appendChild(sec); if($('my-asg-date')&&!$('my-asg-date').value)$('my-asg-date').value=today();}
+  function filtered(){const d=$('my-asg-date')?.value||''; const s=$('my-asg-status')?.value||''; return myAssignments().filter(a=>(!d||a.date===d)&&(!s||(a.status||'pending')===s));}
+  window.renderMyAssignments=function(){ensureMenu();ensurePanel(); const list=filtered(); ['pending','ok','callback','rejected','extra','nonexistent'].forEach(st=>{const el=$('my-asg-'+st); if(el)el.textContent=fa(myAssignments().filter(x=>(x.status||'pending')===st).length);}); const tb=$('my-asg-tbody'); if(!tb)return; if(!list.length){tb.innerHTML='<tr><td colspan="8" class="empty">برای این فیلتر برنامه‌ای ثبت نشده.</td></tr>'; return;} tb.innerHTML=list.map(a=>`<tr class="mk-row-${statusClass(a.status)}"><td>${esc(a.date)}</td><td>${esc(a.area)}</td><td><strong>${esc(a.title)}</strong></td><td dir="ltr">${esc(a.phone||'—')}</td><td>${esc(a.address||'—')}<br><small>${esc(a.notes||'')}</small></td><td><span class="mk-status-badge ${statusClass(a.status)}">${statusMap[a.status||'pending']}</span></td><td><input class="mk-note-input" id="note-${esc(a.id)}" value="${esc(a.statusNote||'')}" placeholder="توضیح کوتاه"></td><td><select class="mk-status-select" id="st-${esc(a.id)}"><option value="pending" ${(a.status||'pending')==='pending'?'selected':''}>پیگیری نشده</option><option value="ok" ${a.status==='ok'?'selected':''}>اوکی شد</option><option value="callback" ${a.status==='callback'?'selected':''}>قرار شد خبر بده</option><option value="rejected" ${a.status==='rejected'?'selected':''}>موافقت نکرد</option><option value="extra" ${a.status==='extra'?'selected':''}>مورد جدید خارج از لیست</option><option value="nonexistent" ${a.status==='nonexistent'?'selected':''}>وجود خارجی ندارد / غیرفعال</option></select><br><button class="small-btn small-green" style="margin-top:7px" onclick="updateMyAssignment('${esc(a.id)}')">ثبت</button></td></tr>`).join('');};
+
+  window.addExtraAssignmentByMarketer=function(){
+    const u=currentUser(); const code=norm(u.code||u.uniqueCode||u.agencyCode); if(!code)return toast('ابتدا وارد پنل بازاریاب شو.');
+    const title=($('extra-asg-title')?.value||'').trim(); if(!title)return toast('نام بنگاه یا مورد را وارد کن.');
+    const phone=($('extra-asg-phone')?.value||'').trim();
+    const note=($('extra-asg-note')?.value||'').trim();
+    const date=$('my-asg-date')?.value||new Date().toISOString().slice(0,10);
+    const todayItems=myAssignments().filter(x=>x.date===date);
+    const area=($('extra-asg-area')?.value||todayItems[0]?.area||'خارج از لیست').trim();
+    const all=read(KEY,[]);
+    const id='asg_extra_'+code.replace(/[^A-Z0-9]/g,'')+'_'+Date.now();
+    all.push({id,date,marketerCode:code,marketerName:u.name||u.fullName||'بازاریاب',marketerId:u.marketerId||u.uid||'',area,title,phone,address:'',notes:note,status:'extra',statusNote:'مورد توسط بازاریاب خارج از لیست ادمین اضافه شد.',source:'marketer_added',createdAt:Date.now(),updatedAt:Date.now()});
+    write(KEY,all);
+    ['extra-asg-title','extra-asg-phone','extra-asg-area','extra-asg-note'].forEach(id=>{const el=$(id); if(el)el.value='';});
+    renderMyAssignments(); toast('مورد خارج از لیست اضافه شد.');
+  };
+
+  window.updateMyAssignment=function(id){const all=read(KEY,[]); const u=currentUser(); const code=norm(u.code||u.uniqueCode||u.agencyCode); const idx=all.findIndex(a=>a.id===id); if(idx<0)return; if(norm(all[idx].marketerCode)!==code && String(all[idx].marketerId||'')!==String(u.marketerId||u.uid||'')) return toast('این مورد مربوط به شما نیست.'); all[idx].status=$('st-'+id)?.value||'pending'; all[idx].statusNote=$('note-'+id)?.value||''; all[idx].statusAt=Date.now(); all[idx].updatedAt=Date.now(); write(KEY,all); renderMyAssignments(); toast('نتیجه ثبت شد.');};
+  document.addEventListener('DOMContentLoaded',()=>{ensureMenu();ensurePanel(); if(location.hash==='#assignments') setTimeout(()=>{showTab('assignments',$('mk-my-assign-menu')); renderMyAssignments();},150); setInterval(()=>{if($('panel-assignments')?.classList.contains('active')) renderMyAssignments();},5000);});
+  window.addEventListener('storage',()=>{if($('panel-assignments')?.classList.contains('active')) renderMyAssignments();});
+})();
+</script>
+
+
+<!-- MELKINO RUNTIME SETTINGS CLIENT APPLY START -->
+<style>
+.mkx-client-ann{position:fixed;right:18px;left:18px;bottom:18px;z-index:999999;background:linear-gradient(135deg,#1a5c3a,#256b46);color:#fff;border-radius:22px;padding:15px 16px;box-shadow:0 18px 50px rgba(26,92,58,.35);display:none;gap:12px;align-items:flex-start;max-width:760px;margin:auto;direction:rtl}.mkx-client-ann.active{display:flex}.mkx-client-ann b{display:block;margin-bottom:5px}.mkx-client-ann span{font-size:13px;line-height:1.9;opacity:.94}.mkx-client-ann small{display:block;margin-top:5px;opacity:.75}.mkx-client-ann button{margin-right:auto;background:rgba(255,255,255,.17);border:0;color:#fff;width:34px;height:34px;border-radius:12px;font-size:19px;cursor:pointer}.mkx-user-settings-card{background:#fff;border:1px solid rgba(26,92,58,.12);border-radius:22px;padding:18px;box-shadow:0 10px 28px rgba(15,23,42,.05);margin:16px 0;direction:rtl}.mkx-user-settings-card h3{margin:0 0 8px;color:#0f172a;font-size:18px}.mkx-user-settings-card p{margin:0;color:#64748b;font-size:13px;line-height:1.9}.mkx-service-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px}.mkx-service-item{background:#f8fafc;border:1px solid #edf2f7;border-radius:18px;padding:14px}.mkx-service-item b{display:block;color:#0f172a;margin-bottom:6px}.mkx-service-item .price{color:#1a5c3a;font-weight:900;margin-bottom:6px}.mkx-service-item small{display:block;color:#64748b;line-height:1.8}.mkx-status-badge-inline{display:inline-flex;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:900;color:#fff!important}
+</style>
+<script defer>
+(function(){
+  if(window.__MELKINO_RUNTIME_CLIENT_APPLY__) return; window.__MELKINO_RUNTIME_CLIENT_APPLY__=true;
+  const q=(s,r=document)=>r.querySelector(s), qa=(s,r=document)=>Array.from(r.querySelectorAll(s));
+  const KEYS={runtime:'melkino_runtime_settings',services:'melkino_non_subscription_services',terms:'melkino_sales_terms',anns:'melkino_global_announcements',statuses:'melkino_assignment_statuses'};
+  const parse=(k,fb)=>{try{const v=JSON.parse(localStorage.getItem(k)||'');return v??fb}catch(e){return fb}};
+  const esc=s=>String(s??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+  const fa=s=>String(s??'').replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+  const money=v=>{const n=Number(String(v||'').replace(/[^0-9]/g,''))||0; try{return new Intl.NumberFormat('fa-IR').format(n)+' تومان'}catch(e){return fa(n)+' تومان'}};
+  const runtime=()=>Object.assign({forceSubscription:true,showExtraServices:true,showSalesTerms:true,showNotifications:true,allowPlanChangeOnRenew:true,excelUploadMode:'append'},parse(KEYS.runtime,{}));
+  function currentUser(){return parse('melkino_user',{})||parse('currentUser',{})||parse('melkino_staff_user',{})||parse('melkino_marketer_user',{})||{}}
+  function role(){const path=location.pathname.toLowerCase(); if(path.includes('admin'))return 'admin'; if(path.includes('marketer'))return 'marketer'; if(path.includes('staff'))return 'staff'; const u=currentUser(); const r=String(u.role||'').toLowerCase(); if(['marketer','staff','admin'].includes(r))return r; return 'consultant'}
+  function code(){const u=currentUser(); return String(u.code||u.uniqueCode||u.agencyCode||u.staffCode||u.marketerCode||'').trim().toUpperCase()}
+  function eligible(a){if(!runtime().showNotifications)return false; if(!a||a.status==='inactive')return false; if(a.expireDate && a.expireDate < new Date().toISOString().slice(0,10))return false; const c=code(); const codes=Array.isArray(a.targetCodes)?a.targetCodes.map(x=>String(x).toUpperCase()):String(a.targetCodes||'').split(/[،,\s]+/).map(x=>x.toUpperCase()).filter(Boolean); if(codes.length) return c && codes.includes(c); const r=role(); const t=String(a.target||'all').toLowerCase(); if(t==='all')return true; if((t==='agency'||t==='consultant'||t==='owners')&&r==='consultant')return true; return t===r;}
+  function showAnnouncement(){let box=q('#mkx-client-ann'); if(!box){box=document.createElement('div'); box.id='mkx-client-ann'; box.className='mkx-client-ann'; document.body.appendChild(box)} const anns=parse(KEYS.anns,[]).filter(eligible); if(!anns.length){box.classList.remove('active'); return} const a=anns[0]; if(localStorage.getItem('mkx_seen_'+a.id+'_'+code())){box.classList.remove('active'); return} const p={normal:'اطلاعیه',important:'اطلاعیه مهم',urgent:'فوری'}[a.priority]||'اطلاعیه'; box.innerHTML=`<div>📣</div><div><b>${esc(p)} — ${esc(a.title||'اعلان ملکینو')}</b><span>${esc(a.message||'')}</span><small>${esc(a.createdAt||'')}</small></div><button type="button" onclick="localStorage.setItem('mkx_seen_${esc(a.id)}_${esc(code())}','1');document.getElementById('mkx-client-ann').classList.remove('active')">×</button>`; box.classList.add('active');}
+  function renderUserServices(){if(!location.pathname.toLowerCase().includes('panel'))return; const r=runtime(); if(!r.showExtraServices&&!r.showSalesTerms)return; let host=q('#panel-profile')||q('#profile')||q('.main')||q('main')||document.body; let card=q('#mkx-user-services-card'); if(!card){card=document.createElement('div'); card.id='mkx-user-services-card'; card.className='mkx-user-settings-card'; host.insertBefore(card,host.firstChild)} const services=parse(KEYS.services,[]).filter(x=>(x.status||'active')==='active'); const terms=Object.assign({general:'',extra:'',renewal:''},parse(KEYS.terms,{})); let html=''; if(r.showExtraServices){html+=`<h3>خدمات غیر اشتراکی ملکینو</h3><p>این خدمات جدا از پلن اشتراک هستند و توسط ادمین تنظیم می‌شوند.</p><div class="mkx-service-list">${services.map(s=>`<div class="mkx-service-item"><b>${esc(s.name)}</b><div class="price">${money(s.price)}</div><small>${esc(s.description||'')}</small><small>${esc(s.conditions||'')}</small></div>`).join('')||'<div class="mkx-service-item"><small>فعلاً خدمتی ثبت نشده است.</small></div>'}</div>`} if(r.showSalesTerms&&(terms.general||terms.extra||terms.renewal)){html+=`<div style="margin-top:16px"><h3>شرایط فروش و تمدید</h3>${terms.general?`<p><b>شرایط عمومی:</b> ${esc(terms.general)}</p>`:''}${terms.extra?`<p><b>خدمات غیر اشتراکی:</b> ${esc(terms.extra)}</p>`:''}${terms.renewal?`<p><b>تمدید و تغییر پلن:</b> ${esc(terms.renewal)}</p>`:''}</div>`} card.innerHTML=html; card.style.display=html?'block':'none';}
+  function applyRuntimeOptions(){const r=runtime(); const mode=q('#mk-xlsx-mode'); if(mode&&!mode.dataset.mkxTouched){mode.value=r.excelUploadMode||'append'; mode.dataset.mkxTouched='1'} if(!r.forceSubscription){const gate=q('#mk-subscription-gate'); if(gate)gate.classList.remove('active');} if(!r.allowPlanChangeOnRenew){qa('#mk-subscription-plans .mk-sub-plan').forEach(card=>{if(!card.classList.contains('current'))card.style.display='none'});} }
+  function applyStatusColors(){const list=parse(KEYS.statuses,[]); if(!Array.isArray(list)||!list.length)return; const aliases={added:'extra',invalid:'nonexistent'}; list.forEach(s=>{const cls=aliases[s.id]||s.id; if(!s.color)return; qa('.mk-status-badge.'+cls+', .mk-status-card.'+cls).forEach(el=>{el.style.background=s.color+'22'; el.style.color=s.color;}); qa('option[value="'+cls+'"]').forEach(o=>{o.textContent=s.label||o.textContent}); qa('.mk-status-badge.'+cls).forEach(b=>{if(s.label)b.textContent=s.label}); });}
+  function run(){showAnnouncement(); renderUserServices(); applyRuntimeOptions(); applyStatusColors();}
+  document.addEventListener('DOMContentLoaded',()=>{setTimeout(run,100); setTimeout(run,800);});
+  window.addEventListener('storage',run); setInterval(()=>{if(q('#mkx-client-ann')||q('#panel-assignments')?.classList.contains('active'))run()},5000);
+})();
+</script>
+<!-- MELKINO RUNTIME SETTINGS CLIENT APPLY END -->
+
+
+<script defer src="js/property-image-validation.js"></script>
+
+
+<script defer src="js/image-compress-upload.js"></script>
+<script defer src="js/role-image-fix.js"></script>
+
+
+<script defer src="js/price-formatter.js"></script>
+
+
+<script defer src="js/chat-rule.js"></script>
+
+
+<script defer src="js/chat-pro.js"></script>
+
+
+<script defer src="js/branding.js"></script>
+
+
+<script defer src="js/session-core.js"></script>
+
+
+<script defer src="js/security-final.js"></script>
+
+
+<script defer src="js/tenant-helpers.js"></script>
+<script defer src="js/product-final.js"></script>
+<script defer src="js/activity-audit.js"></script>
+
+
+<script defer src="js/commercial-hardening.js"></script>
+
+
+<script defer src="js/final-stability.js"></script>
+
+
+<script defer src="js/production-final.js"></script>
+
+
+<script defer src="js/enterprise-core.js"></script>
+
+
+<script defer src="js/productization.js"></script>
+
+
+<script defer src="js/payment-gateway.js"></script>
+
+
+<script defer src="js/panel-unify.js"></script>
+
+
+<script defer src="js/auth-unified.js"></script>
+
+
+<script defer src="js/cloudinary-upload.js"></script>
+<script src="js/speed-opt.js"></script></body>
+</html>
